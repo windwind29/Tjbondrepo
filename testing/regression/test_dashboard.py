@@ -1,0 +1,49 @@
+import unittest
+
+from jbond.dashboard.calculations import analyze_treasury, clean_price
+
+
+class TreasuryDashboardTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.fields = {
+            "issue": "2026-11-16",
+            "accrual_start": "2026-11-15",
+            "maturity": "2036-11-15",
+            "settlement": "2026-12-08",
+            "coupon": "5",
+            "face": "1000000",
+            "solve": "yield",
+            "quote": "99-16",
+            "benchmark_mode": "same_bond",
+            "benchmark_quote": "99-29",
+            "benchmark_settlement": "2026-12-07",
+        }
+
+    def test_matches_the_screen_yields_spread_invoice_and_risk(self) -> None:
+        result = analyze_treasury(self.fields)
+        self.assertEqual(f"{result['yield']:.6%}", "5.064212%")
+        self.assertEqual(f"{result['benchmark']:.6%}", "5.011666%")
+        self.assertEqual(f"{result['spread_bp']:.2f}", "5.25")
+        self.assertEqual(f"{result['annual_yield']:.6%}", "5.128328%")
+        self.assertEqual(f"{result['modified_duration']:.3f}", "7.724")
+        self.assertEqual(f"{result['par_risk']:.3f}", "7.710")
+        self.assertEqual(f"{result['convexity'] / 100:.3f}", "0.725")
+        self.assertEqual(round(result["dv01"]), 771)
+        self.assertEqual(result["principal"], 995_000)
+        self.assertEqual(result["invoice"], 998_176.80)
+        self.assertEqual(result["cash_flows"][-1]["payment_date"], "2036-11-17")
+        self.assertGreater(result["chart"][0][1], result["chart"][-1][1])
+
+    def test_solves_price_with_an_entered_benchmark_yield(self) -> None:
+        self.fields.update(solve="price", benchmark_mode="yield", benchmark_yield="5.011666")
+        self.fields["yield"] = "5.064212"
+        result = analyze_treasury(self.fields)
+        self.assertAlmostEqual(result["clean"], 99.50, places=6)
+        self.assertEqual(f"{result['spread_bp']:.2f}", "5.25")
+
+    def test_accepts_half_and_eighth_ticks_and_rejects_invalid_quotes(self) -> None:
+        self.assertEqual(clean_price("99-29+", "Price"), 99.921875)
+        self.assertEqual(clean_price("99-293", "Price"), 99 + 29 / 32 + 3 / 256)
+        for invalid in ("99-32", "0", "NaN", "99-298"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                clean_price(invalid, "Price")

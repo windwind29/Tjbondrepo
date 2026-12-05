@@ -92,3 +92,26 @@ rolling non-business payment dates forward.
 | `cash_flow_generation/` | Generates the coupon schedule and exposes the QuantLib payment leg as coupon and principal rows. |
 | `pricing_models/pricing_engines/` | Wraps QuantLib's yield discounting and yield solver. |
 | `testing/` | Checks payment schedules, settlement, and pricing against a hand calculation. |
+
+## Treasury dashboard
+
+After installing Jbond, launch the dashboard from the VS Code terminal.
+
+```powershell
+.\.venv\Scripts\python.exe -m jbond.dashboard
+```
+
+On macOS or Linux, run `python -m jbond.dashboard` with the project environment
+active. Open `http://localhost:3000` in a browser. Use `--port 3001` to choose
+another port if needed.
+
+The dashboard starts with CUSIP 91282CRX1 from the Treasury validation case.
+It solves yield from a clean price or clean price from a yield, and it accepts
+decimal prices and Treasury quotes such as `99-16` or `99-29+`. Use an
+alternate quote on the same bond or enter a benchmark yield for another bond.
+The dashboard reports the yield difference in basis points, a price–yield
+curve, modified duration, convexity, position DV01, the settlement invoice,
+and future cash flows. Convexity is shown divided by 100 to match the scale
+in the reference screen. Position DV01 uses the price derivative at the
+calculated yield. Market data and curve-based spreads require separate inputs
+and are outside this dashboard's scope.

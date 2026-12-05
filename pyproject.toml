@@ -12,3 +12,6 @@ dependencies = ["QuantLib>=1.38,<2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"jbond.dashboard" = ["*.html", "*.css", "*.js"]
