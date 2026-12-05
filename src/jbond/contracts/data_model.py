@@ -43,6 +43,11 @@ def _versioned(value, label: str) -> dict:
     return document
 
 
+def _optional_position_date(position: dict, field: str) -> date | None:
+    value = position.get(field)
+    return None if value in (None, "") else read_date(value, f"Position {field}")
+
+
 @dataclass(frozen=True)
 class TreasuryContext:
     bond: FixedRateBond
@@ -58,11 +63,12 @@ def _context(position: dict, settlement: date, quote, benchmark) -> TreasuryCont
         raise ValueError("instrumentType must be usTreasury.")
     coupon = _number(position.get("couponRate"), "Position couponRate")
     face = _number(position.get("faceAmount"), "Position faceAmount")
-    accrual = position.get("accrualStart")
     bond = build_us_treasury(
         issue_date=read_date(position.get("issueDate"), "Position issueDate"),
         maturity_date=read_date(position.get("maturityDate"), "Position maturityDate"),
-        accrual_start=None if accrual is None else read_date(accrual, "Position accrualStart"),
+        accrual_start=_optional_position_date(position, "accrualStart"),
+        first_coupon_date=_optional_position_date(position, "firstCouponDate"),
+        last_coupon_date=_optional_position_date(position, "lastCouponDate"),
         coupon_rate=coupon,
         face_amount=face,
     )

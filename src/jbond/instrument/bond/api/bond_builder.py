@@ -12,8 +12,14 @@ def build_us_treasury(
     coupon_rate: float,
     face_amount: float = 100.0,
     accrual_start: date | None = None,
+    first_coupon_date: date | None = None,
+    last_coupon_date: date | None = None,
 ) -> FixedRateBond:
-    """Build a U.S. Treasury with street-convention yields and rolled payment dates."""
+    """Build a U.S. Treasury with optional coupon anchors before maturity.
+
+    first_coupon_date ends the first accrual period. last_coupon_date starts
+    the final accrual period, which ends at maturity.
+    """
     return FixedRateBond(
         issue_date,
         maturity_date,
@@ -23,6 +29,8 @@ def build_us_treasury(
         settlement_days=1,
         face_amount=face_amount,
         accrual_start=accrual_start,
+        first_coupon_date=first_coupon_date,
+        last_coupon_date=last_coupon_date,
         payment_convention=ql.Following,
         end_of_month=True,
         yield_payment_convention=ql.Unadjusted,

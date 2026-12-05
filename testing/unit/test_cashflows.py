@@ -53,6 +53,29 @@ class TreasuryCashFlowTests(unittest.TestCase):
     def test_display_empty_schedule(self) -> None:
         self.assertEqual(format_cash_flows(()), "No cash flows.")
 
+    def test_first_coupon_can_be_the_only_coupon(self) -> None:
+        maturity = date(2024, 7, 15)
+        bond = build_us_treasury(
+            issue_date=date(2024, 3, 15),
+            maturity_date=maturity,
+            coupon_rate=0.05,
+            first_coupon_date=maturity,
+        )
+        coupon, principal = bond.cash_flows()
+        self.assertEqual(coupon.accrual_end, maturity)
+        self.assertAlmostEqual(coupon.amount, 2.5 * 122 / 182)
+        self.assertEqual(principal.amount, 100.0)
+
+    def test_rejects_coupon_anchors_in_reverse_order(self) -> None:
+        with self.assertRaisesRegex(ValueError, "first_coupon_date must be on or before last"):
+            build_us_treasury(
+                issue_date=date(2024, 3, 15),
+                maturity_date=date(2026, 7, 15),
+                coupon_rate=0.05,
+                first_coupon_date=date(2025, 6, 15),
+                last_coupon_date=date(2025, 5, 15),
+            )
+
     def test_reopening_accrues_from_the_original_coupon_date(self) -> None:
         reopening = build_us_treasury(
             issue_date=date(2025, 2, 18),

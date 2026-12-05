@@ -46,6 +46,12 @@ def dashboard_run(fields: dict[str, str], *, include_curve: bool = False) -> dic
         "couponRate": number(fields.get("coupon", ""), "Coupon") / 100,
         "faceAmount": number(fields.get("face", ""), "Face amount"),
     }
+    for field, key in (
+        ("first_coupon_date", "firstCouponDate"),
+        ("last_coupon_date", "lastCouponDate"),
+    ):
+        if fields.get(field):
+            position[key] = fields[field]
     mode = fields.get("solve")
     if mode == "yield":
         quote = {"type": "price", "value": clean_price(fields.get("quote", ""), "Clean price")}

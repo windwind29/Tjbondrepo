@@ -48,6 +48,24 @@ class TreasuryDashboardTests(unittest.TestCase):
         self.assertEqual(round(run["summary"]["dv01"]), 771)
         self.assertEqual(len(run["summary"]["cash_flows"]), 21)
 
+    def test_blank_coupon_dates_keep_the_existing_run(self) -> None:
+        expected = dashboard_run(self.fields)
+        self.fields.update(first_coupon_date="", last_coupon_date="")
+        self.assertEqual(dashboard_run(self.fields), expected)
+
+    def test_coupon_dates_reach_the_contract_and_change_cash_flows(self) -> None:
+        self.fields.update(first_coupon_date="2027-11-15", last_coupon_date="2035-11-15")
+        run = dashboard_run(self.fields)
+        position = run["input"]["positions"][0]
+        self.assertEqual(position["firstCouponDate"], "2027-11-15")
+        self.assertEqual(position["lastCouponDate"], "2035-11-15")
+        first, *_, final, principal = run["summary"]["cash_flows"]
+        self.assertEqual(first["accrual_end"], "2027-11-15")
+        self.assertEqual(final["accrual_start"], "2035-11-15")
+        self.assertAlmostEqual(first["amount"], 50_000)
+        self.assertAlmostEqual(final["amount"], 50_000)
+        self.assertEqual(principal["amount"], 1_000_000)
+
     def test_accepts_half_and_eighth_ticks_and_rejects_invalid_quotes(self) -> None:
         self.assertEqual(clean_price("99-29+", "Price"), 99.921875)
         self.assertEqual(clean_price("99-293", "Price"), 99 + 29 / 32 + 3 / 256)
