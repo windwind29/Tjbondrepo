@@ -5,6 +5,26 @@ converting between clean price and yield to maturity.
 
 ## Run the Treasury example
 
+Start in the repository root, the folder containing `pyproject.toml`. Install
+the project before running the example so Python can import `jbond` from the
+`src` directory. The install also pulls in QuantLib.
+
+### Windows PowerShell and VS Code
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe .\examples\treasury.py
+.\.venv\Scripts\python.exe -m unittest discover -s testing -v
+```
+
+To use VS Code's **Run Python File** button, open the Command Palette
+(`Ctrl+Shift+P`), choose **Python: Select Interpreter**, and select
+`.venv\Scripts\python.exe`. If you see `ModuleNotFoundError: No module named
+'jbond'`, check the selected interpreter and run the install command above.
+
+### macOS or Linux
+
 ```sh
 python -m venv .venv
 source .venv/bin/activate
@@ -12,6 +32,8 @@ python -m pip install -e .
 python examples/treasury.py
 python -m unittest discover -s testing -v
 ```
+
+### Expected result
 
 The example uses an illustrative 4.25% Treasury note due May 15, 2029, with
 $1,000 face value. The March 3, 2025 trade settles on March 4. At a 4.50% yield,
