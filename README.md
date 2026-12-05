@@ -115,3 +115,55 @@ and future cash flows. Convexity is shown divided by 100 to match the scale
 in the reference screen. Position DV01 uses the price derivative at the
 calculated yield. Market data and curve-based spreads require separate inputs
 and are outside this dashboard's scope.
+
+## JSON contracts
+
+The **JSON contracts** view shows the form's input, the calculation graph, and
+the results. Edit the input and graph to run a separate calculation, or use
+**Load form run** to refresh the editors from the latest form calculation.
+Each document can be downloaded as JSON. Contract results stay in the output
+editor so the form retains its own inputs and results.
+
+The same executor is available directly in Python.
+
+```python
+from jbond import execute
+
+input_document = {
+    "schemaVersion": 1,
+    "marketData": {"quotes": {"note": {"type": "price", "value": 99.5}}},
+    "positions": [{
+        "positionId": "note",
+        "instrumentType": "usTreasury",
+        "issueDate": "2026-11-16",
+        "accrualStart": "2026-11-15",
+        "maturityDate": "2036-11-15",
+        "couponRate": 0.05,
+        "faceAmount": 1_000_000,
+    }],
+    "runConfig": {"settlementDate": "2026-12-08"},
+}
+graph_document = {
+    "schemaVersion": 1,
+    "nodes": [
+        {"id": "pricing", "operation": "treasury.price", "dependsOn": []},
+        {"id": "risk", "operation": "treasury.risk", "dependsOn": ["pricing"]},
+    ],
+}
+output_document = execute(input_document, graph_document)
+print(output_document["results"]["note"]["pricing"]["yield"])
+```
+
+Both contracts use `schemaVersion: 1`. Rates are decimals, prices are per
+$100 face, face amounts are in USD, and dates use `YYYY-MM-DD`.
+`accrualStart` is optional. Quotes and optional benchmark quotes are keyed by
+`positionId` under `marketData.quotes` and `marketData.benchmarks`.
+A price benchmark uses the same bond terms and requires its own
+`settlementDate`. A yield benchmark takes a decimal yield directly.
+
+The executor runs the graph for each position and returns results keyed by
+position ID and node ID. The available operations are `treasury.price`,
+`treasury.risk`, `treasury.invoice`, `treasury.spread`,
+`treasury.priceYieldCurve`, and `treasury.cashFlows`. Risk, invoice, spread,
+and the price–yield curve each depend on one pricing node. Cash flows can run
+by themselves. Use `jbond.default_graph()` for the full dashboard graph.

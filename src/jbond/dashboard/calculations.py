@@ -1,9 +1,7 @@
-from datetime import date
 from math import isfinite
 import re
 
-from jbond import build_us_treasury, price_from_yield, yield_from_price
-from jbond.instrument.bond.api.yield_based_risk import yield_based_risk
+from jbond.contracts import default_graph, execute
 
 
 def number(value: str, label: str) -> float:
@@ -35,84 +33,59 @@ def clean_price(value: str, label: str) -> float:
     return price
 
 
-def read_date(value: str, label: str) -> date:
-    try:
-        return date.fromisoformat(value)
-    except ValueError:
-        raise ValueError(f"{label} must be a date in YYYY-MM-DD format.") from None
 
-
-def analyze_treasury(fields: dict[str, str]) -> dict:
-    coupon = number(fields.get("coupon", ""), "Coupon") / 100
-    face = number(fields.get("face", ""), "Face amount")
-    accrual = fields.get("accrual_start")
-    bond = build_us_treasury(
-        issue_date=read_date(fields.get("issue", ""), "Issue date"),
-        accrual_start=read_date(accrual, "Accrual start") if accrual else None,
-        maturity_date=read_date(fields.get("maturity", ""), "Maturity"),
-        coupon_rate=coupon,
-        face_amount=face,
-    )
-    settlement = read_date(fields.get("settlement", ""), "Settlement")
+def dashboard_run(fields: dict[str, str]) -> dict:
+    """Convert the form's display units to the JSON contracts and execute them."""
+    position_id = "treasury"
+    position = {
+        "positionId": position_id,
+        "instrumentType": "usTreasury",
+        "issueDate": fields.get("issue", ""),
+        "maturityDate": fields.get("maturity", ""),
+        "accrualStart": fields.get("accrual_start") or None,
+        "couponRate": number(fields.get("coupon", ""), "Coupon") / 100,
+        "faceAmount": number(fields.get("face", ""), "Face amount"),
+    }
     mode = fields.get("solve")
     if mode == "yield":
-        price = clean_price(fields.get("quote", ""), "Clean price")
-        ytm = yield_from_price(bond, price, settlement)
+        quote = {"type": "price", "value": clean_price(fields.get("quote", ""), "Clean price")}
     elif mode == "price":
-        ytm = number(fields.get("yield", ""), "Yield") / 100
+        quote = {"type": "yield", "value": number(fields.get("yield", ""), "Yield") / 100}
     else:
         raise ValueError("Choose whether to calculate yield or price.")
 
-    prices = price_from_yield(bond, ytm, settlement)
-    risk = yield_based_risk(bond, ytm, settlement)
-    benchmark = None
-    benchmark_mode = fields.get("benchmark_mode")
-    if benchmark_mode == "same_bond":
-        benchmark = yield_from_price(
-            bond,
-            clean_price(fields.get("benchmark_quote", ""), "Benchmark clean price"),
-            read_date(fields.get("benchmark_settlement", ""), "Benchmark settlement"),
-        )
-    elif benchmark_mode == "yield":
-        benchmark = number(fields.get("benchmark_yield", ""), "Benchmark yield") / 100
-    elif benchmark_mode != "none":
+    benchmarks = {}
+    mode = fields.get("benchmark_mode")
+    if mode == "same_bond":
+        benchmarks[position_id] = {
+            "type": "price",
+            "value": clean_price(fields.get("benchmark_quote", ""), "Benchmark clean price"),
+            "settlementDate": fields.get("benchmark_settlement", ""),
+        }
+    elif mode == "yield":
+        benchmarks[position_id] = {
+            "type": "yield",
+            "value": number(fields.get("benchmark_yield", ""), "Benchmark yield") / 100,
+        }
+    elif mode != "none":
         raise ValueError("Choose a benchmark source.")
 
-    cash_flows = bond.cash_flows(after=settlement)
-    scale = face / 100
-    # The local slope of the dirty price divided by par gives the risk per unit of face.
-    par_risk = prices.dirty * risk.modified_duration / 100
-    principal = round(prices.clean * scale, 2)
-    accrued_cash = round(prices.accrued * scale, 2)
-    chart_start = ytm - min(0.01, (ytm + 2) / 2)
-    chart_stop = ytm + 0.01
-    chart_yields = [chart_start + index * (chart_stop - chart_start) / 20 for index in range(21)]
-    return {
-        "yield": ytm,
-        "annual_yield": ytm * (1 + ytm / 4),
-        "current_yield": coupon * 100 / prices.clean,
-        "clean": prices.clean,
-        "accrued": prices.accrued,
-        "dirty": prices.dirty,
-        "face": face,
-        "principal": principal,
-        "accrued_cash": accrued_cash,
-        "invoice": round(principal + accrued_cash, 2),
-        "benchmark": benchmark,
-        "spread_bp": (ytm - benchmark) * 10_000 if benchmark is not None else None,
-        "modified_duration": risk.modified_duration,
-        "par_risk": par_risk,
-        "convexity": risk.convexity,
-        "dv01": par_risk * face * 0.0001,
-        "chart": [[rate, price_from_yield(bond, rate, settlement).clean] for rate in chart_yields],
-        "cash_flows": [
-            {
-                "payment_date": flow.payment_date.isoformat(),
-                "kind": flow.kind.value.title(),
-                "accrual_start": str(flow.accrual_start or ""),
-                "accrual_end": str(flow.accrual_end or ""),
-                "amount": flow.amount,
-            }
-            for flow in cash_flows
-        ],
+    input_document = {
+        "schemaVersion": 1,
+        "marketData": {"quotes": {position_id: quote}, "benchmarks": benchmarks},
+        "positions": [position],
+        "runConfig": {"settlementDate": fields.get("settlement", "")},
     }
+    graph = default_graph()
+    output = execute(input_document, graph)
+    summary = {
+        key: value
+        for result in output["results"][position_id].values()
+        for key, value in result.items()
+    }
+    return {"input": input_document, "graph": graph, "output": output, "summary": summary}
+
+
+def analyze_treasury(fields: dict[str, str]) -> dict:
+    """Return the existing flat result for callers of the Treasury calculator."""
+    return dashboard_run(fields)["summary"]

@@ -2,6 +2,7 @@
 
 from .cash_flow_generation.cash_flow_display import format_cash_flows
 from .cash_flow_generation.cash_flow_generator import CashFlow, CashFlowType
+from .contracts import default_graph, execute
 from .instrument.bond.api.bond_builder import build_us_treasury
 from .instrument.bond.api.yield_discount_margin import price_from_yield, yield_from_price
 from .instrument.bond.fixed_rate import FixedRateBond
@@ -13,6 +14,8 @@ __all__ = [
     "CashFlowType",
     "FixedRateBond",
     "build_us_treasury",
+    "default_graph",
+    "execute",
     "format_cash_flows",
     "price_from_yield",
     "yield_from_price",

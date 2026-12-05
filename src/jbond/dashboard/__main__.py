@@ -3,7 +3,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 import json
 
-from .calculations import analyze_treasury
+from jbond.contracts import execute
+
+from .calculations import analyze_treasury, dashboard_run
 
 
 ASSETS = {
@@ -11,6 +13,7 @@ ASSETS = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
 }
+FORM_ROUTES = {"/calculate": analyze_treasury, "/dashboard-run": dashboard_run}
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -30,17 +33,23 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.respond(200, content_type, files(__package__).joinpath(name).read_bytes())
 
     def do_POST(self) -> None:
-        if self.path != "/calculate":
+        if self.path not in FORM_ROUTES and self.path != "/execute":
             self.send_error(404)
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 8192:
+            if not 0 < length <= 131_072:
                 raise ValueError("Invalid request size.")
             data = json.loads(self.rfile.read(length))
-            if not isinstance(data, dict) or not all(isinstance(value, str) for value in data.values()):
-                raise ValueError("Expected a JSON object containing form values.")
-            body = json.dumps(analyze_treasury(data), allow_nan=False).encode()
+            if not isinstance(data, dict):
+                raise ValueError("Expected a JSON object.")
+            if self.path == "/execute":
+                result = execute(data.get("input"), data.get("graph"))
+            else:
+                if not all(isinstance(value, str) for value in data.values()):
+                    raise ValueError("Expected string form values.")
+                result = FORM_ROUTES[self.path](data)
+            body = json.dumps(result, allow_nan=False).encode()
         except (ValueError, RuntimeError, ArithmeticError) as error:
             self.respond(400, "application/json", json.dumps({"error": str(error)}).encode())
             return

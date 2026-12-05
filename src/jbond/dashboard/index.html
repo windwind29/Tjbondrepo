@@ -11,7 +11,10 @@
   <header class="masthead">
     <div class="topbar shell">
       <span class="wordmark"><span class="mark">J</span> Jbond</span>
-      <a href="#cash-flows">Cash flow schedule <span aria-hidden="true">↓</span></a>
+      <nav class="view-nav" aria-label="Workspace">
+        <button type="button" data-view="analytics" aria-controls="analytics" aria-pressed="true">Analytics</button>
+        <button type="button" data-view="contracts" aria-controls="contracts" aria-pressed="false">JSON contracts</button>
+      </nav>
     </div>
     <div class="intro shell">
       <h1>Treasury Analytics</h1>
@@ -19,7 +22,7 @@
     </div>
   </header>
 
-  <main class="shell workspace">
+  <main class="shell workspace" id="analytics">
     <form id="inputs" class="panel inputs">
       <div class="panel-heading input-heading">
         <h2>Trade inputs</h2>
@@ -147,6 +150,45 @@
       </section>
     </div>
   </main>
+  <section class="shell contract-workspace" id="contracts" aria-labelledby="contract-title" hidden>
+    <header class="panel contract-header">
+      <div>
+        <h2 id="contract-title">JSON contracts</h2>
+        <p>Edit the input and graph, then run them to inspect the results by position and node.</p>
+      </div>
+      <div class="contract-actions">
+        <button type="button" id="load-form-run" class="text-button" disabled>Load form run</button>
+        <button type="button" id="run-contracts" class="primary">Run contracts</button>
+      </div>
+    </header>
+    <p id="contract-status" role="status" aria-live="polite"></p>
+    <div class="contract-grid">
+      <section class="panel contract-editor">
+        <div class="panel-heading">
+          <h3><label for="input-json">Input JSON</label></h3>
+          <button type="button" class="text-button download" data-document="input" disabled>Download</button>
+        </div>
+        <p>Market quotes, position terms, and settlement configuration</p>
+        <textarea id="input-json" spellcheck="false" autocomplete="off"></textarea>
+      </section>
+      <section class="panel contract-editor">
+        <div class="panel-heading">
+          <h3><label for="graph-json">Graph JSON</label></h3>
+          <button type="button" class="text-button download" data-document="graph" disabled>Download</button>
+        </div>
+        <p>Analytics nodes and their dependencies</p>
+        <textarea id="graph-json" spellcheck="false" autocomplete="off"></textarea>
+      </section>
+      <section class="panel contract-editor contract-output">
+        <div class="panel-heading">
+          <h3><label for="output-json">Output JSON</label></h3>
+          <button type="button" class="text-button download" data-document="output" disabled>Download</button>
+        </div>
+        <p>Results from the last successful run</p>
+        <textarea id="output-json" spellcheck="false" readonly></textarea>
+      </section>
+    </div>
+  </section>
   <footer class="shell footer">Jbond · QuantLib Treasury street convention</footer>
 </body>
 </html>

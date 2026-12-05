@@ -26,8 +26,14 @@ button, input, select { font: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   height: 62px; border-bottom: 1px solid #ffffff29;
 }
-.topbar a { color: #d4e8dc; text-decoration: none; font-size: .87rem; }
-.topbar a:hover { text-decoration: underline; }
+.view-nav { display: flex; gap: 5px; }
+.view-nav button {
+  border: 1px solid transparent; background: transparent; border-radius: 7px;
+  padding: 7px 11px; color: #d4e8dc; font-size: .87rem; cursor: pointer;
+}
+.view-nav button:hover, .view-nav button[aria-pressed="true"] {
+  border-color: #ffffff33; background: #ffffff15; color: #fff;
+}
 .wordmark { display: flex; align-items: center; gap: 9px; font-size: 1.2rem; font-weight: 700; }
 .mark {
   display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px;
@@ -90,6 +96,30 @@ th:last-child, td:last-child { text-align: right; }
 tbody tr:nth-child(even) { background: #f7faf7; }
 .footer { padding: 22px 0; color: var(--muted); font-size: .82rem; }
 
+.contract-workspace { margin-top: -37px; }
+.contract-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 18px 20px;
+}
+.contract-header p, .contract-editor p { margin-top: 5px; color: var(--muted); font-size: .85rem; }
+.contract-actions { display: flex; align-items: center; gap: 13px; flex: none; }
+.contract-header .primary { width: auto; flex: none; margin: 0; padding: 10px 16px; }
+.contract-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.contract-editor { padding: 17px 19px; }
+.contract-editor label { font-size: inherit; font-weight: inherit; margin: 0; }
+.contract-output { grid-column: 1 / -1; }
+.contract-editor textarea {
+  display: block; width: 100%; min-height: 290px; margin-top: 12px; resize: vertical;
+  border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+  background: #f6f9f6; color: var(--ink);
+  font: .86rem/1.55 Consolas, "Liberation Mono", monospace;
+}
+.contract-editor textarea[readonly] { min-height: 225px; }
+.download:disabled { opacity: .5; cursor: default; }
+#contract-status:empty { display: none; }
+#contract-status { padding: 9px 4px 0; color: var(--green); }
+#contract-status[data-error="true"] { color: #a02f29; }
+
 @media (max-width: 900px) {
   .shell { width: calc(100% - 36px); }
   .workspace { grid-template-columns: minmax(250px, 285px) minmax(0, 1fr); gap: 12px; }
@@ -97,6 +127,7 @@ tbody tr:nth-child(even) { background: #f7faf7; }
 }
 @media (max-width: 730px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
+  .contract-grid { grid-template-columns: minmax(0, 1fr); }
   .kpi output { font-size: clamp(1.1rem, 4.3vw, 1.8rem); }
 }
 @media (max-width: 440px) {
@@ -106,4 +137,6 @@ tbody tr:nth-child(even) { background: #f7faf7; }
   .details-grid { grid-template-columns: minmax(0, 1fr); }
   .chart-panel .panel-heading { display: block; }
   .chart-quote { display: block; margin-top: 6px; }
+  .contract-header { align-items: stretch; flex-direction: column; }
+  .contract-actions { justify-content: space-between; }
 }
