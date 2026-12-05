@@ -95,15 +95,31 @@ rolling non-business payment dates forward.
 
 ## Treasury dashboard
 
-After installing Jbond, launch the dashboard from the VS Code terminal.
+### Windows setup in VS Code
 
-```powershell
-.\.venv\Scripts\python.exe -m jbond.dashboard
-```
+1. Install Python 3.10 or newer. Python 3.12 works with this project.
+2. On GitHub, choose **Code → Download ZIP** and extract the archive. Open the
+   extracted folder containing `pyproject.toml` in VS Code.
+3. Open **Terminal → New Terminal** in VS Code and run these PowerShell commands
+   from that folder.
 
-On macOS or Linux, run `python -m jbond.dashboard` with the project environment
-active. Open `http://localhost:3000` in a browser. Use `--port 3001` to choose
-another port if needed.
+   ```powershell
+   py -3 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -e .
+   .\.venv\Scripts\python.exe -m jbond.dashboard
+   ```
+
+   The install command installs Jbond and QuantLib. If `py` is unavailable and
+   `python --version` shows Python 3.10 or newer, use `python -m venv .venv`
+   for the first command.
+
+4. Open [http://localhost:3000](http://localhost:3000). The preloaded example
+   should display a **5.064212%** street yield. Keep the terminal running while
+   using the dashboard. Press **Ctrl+C** to stop it.
+
+On later runs, open a terminal in the same folder and repeat the launch
+command. If port 3000 is already in use, add `--port 3001` to the launch
+command and open [http://localhost:3001](http://localhost:3001).
 
 The dashboard starts with CUSIP 91282CRX1 from the Treasury validation case.
 It solves yield from a clean price or clean price from a yield, and it accepts
