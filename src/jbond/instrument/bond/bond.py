@@ -12,8 +12,11 @@ class Bond(FixedIncomeInstrument):
         instrument: ql.Bond,
         day_count: ql.DayCounter,
         frequency: int,
+        *,
+        pricing_instrument: ql.Bond | None = None,
     ) -> None:
         self._instrument = instrument
+        self._pricing_instrument = instrument if pricing_instrument is None else pricing_instrument
         self._day_count = day_count
         self._frequency = frequency
 
@@ -30,13 +33,13 @@ class Bond(FixedIncomeInstrument):
     def accrued_interest(self, settlement: date) -> float:
         """Return accrued interest per 100 of par at settlement."""
         return ql.BondFunctions.accruedAmount(
-            self._instrument, self._pricing_settlement(settlement)
+            self._pricing_instrument, self._pricing_settlement(settlement)
         )
 
     def _pricing_settlement(self, settlement: date) -> ql.Date:
         day = ql.Date.from_date(settlement)
-        if day < self._instrument.issueDate() or not ql.BondFunctions.isTradable(
-            self._instrument, day
+        if day < self._pricing_instrument.issueDate() or not ql.BondFunctions.isTradable(
+            self._pricing_instrument, day
         ):
             raise ValueError("settlement must be on or after issue and before final payment")
         return day

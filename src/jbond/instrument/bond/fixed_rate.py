@@ -23,6 +23,7 @@ class FixedRateBond(Bond):
         accrual_start: date | None = None,
         payment_convention: int = ql.Following,
         end_of_month: bool = False,
+        yield_payment_convention: int | None = None,
     ) -> None:
         dated_date = issue_date if accrual_start is None else accrual_start
         if not dated_date <= issue_date < maturity_date:
@@ -42,15 +43,20 @@ class FixedRateBond(Bond):
             dated_date, maturity_date, calendar, frequency, end_of_month
         )
         day_count = ql.ActualActual(ql.ActualActual.Bond, schedule)
-        instrument = ql.FixedRateBond(
-            settlement_days,
-            face_amount,
-            schedule,
-            [coupon_rate],
+        issue = ql.Date.from_date(issue_date)
+
+        def make_bond(convention: int) -> ql.FixedRateBond:
+            return ql.FixedRateBond(
+                settlement_days, face_amount, schedule, [coupon_rate],
+                day_count, convention, 100.0, issue, calendar,
+            )
+
+        pricing_instrument = None
+        if yield_payment_convention is not None and yield_payment_convention != payment_convention:
+            pricing_instrument = make_bond(yield_payment_convention)
+        super().__init__(
+            make_bond(payment_convention),
             day_count,
-            payment_convention,
-            100.0,
-            ql.Date.from_date(issue_date),
-            calendar,
+            frequency,
+            pricing_instrument=pricing_instrument,
         )
-        super().__init__(instrument, day_count, frequency)

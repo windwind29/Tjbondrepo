@@ -13,7 +13,7 @@ def build_us_treasury(
     face_amount: float = 100.0,
     accrual_start: date | None = None,
 ) -> FixedRateBond:
-    """Build a nominal, fixed-rate U.S. Treasury note or bond."""
+    """Build a U.S. Treasury with street-convention yields and rolled payment dates."""
     return FixedRateBond(
         issue_date,
         maturity_date,
@@ -25,4 +25,5 @@ def build_us_treasury(
         accrual_start=accrual_start,
         payment_convention=ql.Following,
         end_of_month=True,
+        yield_payment_convention=ql.Unadjusted,
     )

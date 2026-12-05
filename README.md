@@ -41,9 +41,9 @@ QuantLib returns the following figures.
 
 | Measure | Result |
 | --- | ---: |
-| Clean price per $100 face value | 99.046247 |
+| Clean price per $100 face value | 99.047461 |
 | Accrued interest per $100 face value | 1.279696 |
-| Dirty price per $100 face value | 100.325943 |
+| Dirty price per $100 face value | 100.327158 |
 | Yield recovered from the clean price | 4.500000% |
 
 The example prints nine remaining $21.25 coupons and the $1,000 principal
@@ -76,10 +76,10 @@ Omit it to see the full schedule, or supply `accrual_start` when the interest
 accrual start predates the issue date.
 
 The Treasury builder uses semiannual coupons and yield compounding, Actual/Actual
-(Bond), T+1 settlement, and QuantLib's U.S. Government Bond calendar. Accrual
-dates follow the contractual schedule. Payment dates roll forward to the next
-business day, and QuantLib discounts the resulting payment leg. The example
-uses an assumed yield and its model price.
+(Bond), T+1 settlement, and QuantLib's U.S. Government Bond calendar. Treasury
+street-convention pricing and accrued interest use scheduled coupon and
+maturity dates. The cash-flow schedule shows when money is actually paid,
+rolling non-business payment dates forward.
 
 ## Architecture
 

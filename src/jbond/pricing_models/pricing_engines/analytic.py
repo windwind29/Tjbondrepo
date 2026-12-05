@@ -25,10 +25,10 @@ class YieldPricingEngine:
         if not isfinite(yield_rate) or yield_rate <= -bond._frequency:
             raise ValueError("yield_rate must be finite with a positive discount base")
         clean = ql.BondFunctions.cleanPrice(
-            bond._instrument, yield_rate, bond._day_count,
+            bond._pricing_instrument, yield_rate, bond._day_count,
             ql.Compounded, bond._frequency, day,
         )
-        accrued = ql.BondFunctions.accruedAmount(bond._instrument, day)
+        accrued = ql.BondFunctions.accruedAmount(bond._pricing_instrument, day)
         return BondPrices(clean=clean, accrued=accrued, dirty=clean + accrued)
 
     @staticmethod
@@ -37,6 +37,6 @@ class YieldPricingEngine:
         if not isfinite(clean_price) or clean_price <= 0:
             raise ValueError("clean_price must be finite and positive")
         return ql.BondFunctions.bondYield(
-            bond._instrument, ql.BondPrice(clean_price, ql.BondPrice.Clean),
+            bond._pricing_instrument, ql.BondPrice(clean_price, ql.BondPrice.Clean),
             bond._day_count, ql.Compounded, bond._frequency, day,
         )

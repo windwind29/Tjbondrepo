@@ -50,9 +50,29 @@ class TreasuryPricingTests(unittest.TestCase):
         )
         settlement = bond.settlement_date(date(2025, 3, 3))
         prices = price_from_yield(bond, 0.045, settlement)
-        self.assertAlmostEqual(prices.clean, 99.046247, places=6)
-        self.assertAlmostEqual(prices.dirty, 100.325943, places=6)
+        self.assertAlmostEqual(prices.clean, 99.047461, places=6)
+        self.assertAlmostEqual(prices.dirty, 100.327158, places=6)
         self.assertAlmostEqual(yield_from_price(bond, prices.clean, settlement), 0.045, places=9)
+
+    def test_treasury_quotes_with_saturday_maturity(self) -> None:
+        # Bloomberg BGN bid and ask for CUSIP 91282CRX1 on December 4, 2026.
+        bond = build_us_treasury(
+            issue_date=date(2026, 11, 16),
+            accrual_start=date(2026, 11, 15),
+            maturity_date=date(2036, 11, 15),
+            coupon_rate=0.05,
+        )
+        settlement = bond.settlement_date(date(2026, 12, 4))
+        self.assertEqual(settlement, date(2026, 12, 7))
+        self.assertEqual(bond.cash_flows()[-1].payment_date, date(2036, 11, 17))
+        self.assertAlmostEqual(bond.accrued_interest(settlement), 2.5 * 22 / 181)
+
+        for clean_price, quoted_yield in ((99.890625, "5.014%"), (99.921875, "5.010%")):
+            with self.subTest(clean_price=clean_price):
+                ytm = yield_from_price(bond, clean_price, settlement)
+                self.assertEqual(f"{ytm:.3%}", quoted_yield)
+                prices = price_from_yield(bond, ytm, settlement)
+                self.assertAlmostEqual(prices.clean, clean_price, delta=1e-6)
 
     def test_rejects_settlement_at_final_payment(self) -> None:
         with self.assertRaisesRegex(ValueError, "before final payment"):
