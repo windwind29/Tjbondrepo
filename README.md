@@ -125,8 +125,8 @@ The dashboard starts with CUSIP 91282CRX1 from the Treasury validation case.
 It solves yield from a clean price or clean price from a yield, and it accepts
 decimal prices and Treasury quotes such as `99-16` or `99-29+`. Use an
 alternate quote on the same bond or enter a benchmark yield for another bond.
-The dashboard reports the yield difference in basis points, a price–yield
-curve, modified duration, convexity, position DV01, the settlement invoice,
+The dashboard reports the yield difference in basis points, modified duration,
+convexity, position DV01, the settlement invoice,
 and future cash flows. Convexity is shown divided by 100 to match the scale
 in the reference screen. Position DV01 uses the price derivative at the
 calculated yield. Market data and curve-based spreads require separate inputs
@@ -182,4 +182,4 @@ position ID and node ID. The available operations are `treasury.price`,
 `treasury.risk`, `treasury.invoice`, `treasury.spread`,
 `treasury.priceYieldCurve`, and `treasury.cashFlows`. Risk, invoice, spread,
 and the price–yield curve each depend on one pricing node. Cash flows can run
-by themselves. Use `jbond.default_graph()` for the full dashboard graph.
+by themselves. Use `jbond.default_graph()` for all Treasury operations.

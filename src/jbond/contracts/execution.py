@@ -5,7 +5,7 @@ from .treasury import OPERATIONS
 
 
 def default_graph() -> dict:
-    """Return a fresh graph containing the full Treasury dashboard calculation."""
+    """Return a fresh graph containing all Treasury analytics operations."""
     return {
         "schemaVersion": 1,
         "nodes": [

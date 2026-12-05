@@ -1,6 +1,5 @@
 const form = document.querySelector("#inputs");
 const statusText = document.querySelector("#status");
-const canvas = document.querySelector("#chart");
 const dollar = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const amount = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const contractStatus = document.querySelector("#contract-status");
@@ -8,7 +7,6 @@ const editors = Object.fromEntries(
   ["input", "graph", "output"].map((name) => [name, document.getElementById(name + "-json")]),
 );
 const downloadButtons = document.querySelectorAll(".download");
-let latestResult;
 let latestFormRun;
 
 function write(id, value) {
@@ -34,81 +32,6 @@ function syncFields() {
   showFields("benchmark-yield", benchmarkMode === "yield");
 }
 
-function drawCurve(result) {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  if (!width || !height) return;
-  const ratio = window.devicePixelRatio || 1;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  const context = canvas.getContext("2d");
-  context.scale(ratio, ratio);
-  context.font = "11px system-ui";
-  const left = 52;
-  const right = width - 12;
-  const top = 9;
-  const bottom = height - 28;
-  const [minYield, maxPrice] = result.chart[0];
-  const [maxYield, minPrice] = result.chart.at(-1);
-  const yPadding = (maxPrice - minPrice) * 0.10;
-  const x = (rate) => left + (rate - minYield) * (right - left) / (maxYield - minYield);
-  const y = (price) => top + (maxPrice + yPadding - price) * (bottom - top) / (maxPrice - minPrice + 2 * yPadding);
-
-  context.textAlign = "right";
-  context.textBaseline = "middle";
-  for (let i = 0; i <= 4; i++) {
-    const price = maxPrice + yPadding - i * (maxPrice - minPrice + 2 * yPadding) / 4;
-    const row = y(price);
-    context.strokeStyle = "#dce7df";
-    context.beginPath();
-    context.moveTo(left, row);
-    context.lineTo(right, row);
-    context.stroke();
-    context.fillStyle = "#50655b";
-    context.fillText(price.toFixed(2), left - 8, row);
-  }
-  context.textAlign = "center";
-  for (let i = 0; i <= 4; i++) {
-    const rate = minYield + i * (maxYield - minYield) / 4;
-    context.fillText(percent(rate, 2), x(rate), height - 10);
-  }
-
-  const curve = new Path2D();
-  result.chart.forEach(([rate, price], index) => {
-    if (index === 0) curve.moveTo(x(rate), y(price));
-    else curve.lineTo(x(rate), y(price));
-  });
-  const area = new Path2D(curve);
-  area.lineTo(right, bottom);
-  area.lineTo(left, bottom);
-  area.closePath();
-  const gradient = context.createLinearGradient(0, top, 0, bottom);
-  gradient.addColorStop(0, "#ceecd8");
-  gradient.addColorStop(1, "#eff8f2");
-  context.fillStyle = gradient;
-  context.fill(area);
-  context.lineWidth = 2.2;
-  context.strokeStyle = "#247454";
-  context.stroke(curve);
-
-  const pointX = x(result.yield);
-  const pointY = y(result.clean);
-  context.setLineDash([3, 4]);
-  context.lineWidth = 1;
-  context.beginPath();
-  context.moveTo(pointX, bottom);
-  context.lineTo(pointX, pointY);
-  context.stroke();
-  context.setLineDash([]);
-  context.beginPath();
-  context.arc(pointX, pointY, 5, 0, Math.PI * 2);
-  context.fillStyle = "#194c34";
-  context.fill();
-  context.strokeStyle = "#fff";
-  context.lineWidth = 2;
-  context.stroke();
-}
-
 function render(result) {
   write("street-yield", percent(result.yield));
   write("clean-price", result.clean.toFixed(6));
@@ -125,7 +48,6 @@ function render(result) {
   write("accrued", dollar.format(result.accrued_cash));
   write("dirty", result.dirty.toFixed(6));
   write("invoice", dollar.format(result.invoice));
-  write("chart-point", percent(result.yield, 4) + " · " + result.clean.toFixed(3));
   write("flow-count", result.cash_flows.length + " payments");
   const rows = result.cash_flows.map((flow) => {
     const row = document.createElement("tr");
@@ -135,9 +57,6 @@ function render(result) {
     return row;
   });
   document.querySelector("#flows").replaceChildren(...rows);
-  canvas.setAttribute("aria-label", "Clean price decreases as yield rises. Selected yield " + percent(result.yield) + " at clean price " + result.clean.toFixed(6));
-  latestResult = result;
-  drawCurve(result);
 }
 
 async function post(path, payload) {
@@ -213,7 +132,6 @@ async function calculate() {
     render(run.summary);
   } catch (error) {
     results.hidden = true;
-    latestResult = undefined;
     statusText.textContent = error.message;
     statusText.dataset.error = "true";
   } finally {
@@ -259,8 +177,5 @@ document.querySelector("#reset-example").addEventListener("click", () => {
   syncFields();
   calculate();
 });
-new ResizeObserver(() => {
-  if (latestResult) drawCurve(latestResult);
-}).observe(canvas);
 syncFields();
 calculate();

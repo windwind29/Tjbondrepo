@@ -34,7 +34,7 @@ def clean_price(value: str, label: str) -> float:
 
 
 
-def dashboard_run(fields: dict[str, str]) -> dict:
+def dashboard_run(fields: dict[str, str], *, include_curve: bool = False) -> dict:
     """Convert the form's display units to the JSON contracts and execute them."""
     position_id = "treasury"
     position = {
@@ -77,6 +77,10 @@ def dashboard_run(fields: dict[str, str]) -> dict:
         "runConfig": {"settlementDate": fields.get("settlement", "")},
     }
     graph = default_graph()
+    if not include_curve:
+        graph["nodes"] = [
+            node for node in graph["nodes"] if node["operation"] != "treasury.priceYieldCurve"
+        ]
     output = execute(input_document, graph)
     summary = {
         key: value
@@ -88,4 +92,4 @@ def dashboard_run(fields: dict[str, str]) -> dict:
 
 def analyze_treasury(fields: dict[str, str]) -> dict:
     """Return the existing flat result for callers of the Treasury calculator."""
-    return dashboard_run(fields)["summary"]
+    return dashboard_run(fields, include_curve=True)["summary"]

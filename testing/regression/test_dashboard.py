@@ -1,6 +1,6 @@
 import unittest
 
-from jbond.dashboard.calculations import analyze_treasury, clean_price
+from jbond.dashboard.calculations import analyze_treasury, clean_price, dashboard_run
 
 
 class TreasuryDashboardTests(unittest.TestCase):
@@ -40,6 +40,13 @@ class TreasuryDashboardTests(unittest.TestCase):
         result = analyze_treasury(self.fields)
         self.assertAlmostEqual(result["clean"], 99.50, places=6)
         self.assertEqual(f"{result['spread_bp']:.2f}", "5.25")
+
+    def test_form_run_includes_risk_and_cash_flows_without_a_price_curve(self) -> None:
+        run = dashboard_run(self.fields)
+        self.assertNotIn("chart", run["summary"])
+        self.assertEqual(f"{run['summary']['yield']:.6%}", "5.064212%")
+        self.assertEqual(round(run["summary"]["dv01"]), 771)
+        self.assertEqual(len(run["summary"]["cash_flows"]), 21)
 
     def test_accepts_half_and_eighth_ticks_and_rejects_invalid_quotes(self) -> None:
         self.assertEqual(clean_price("99-29+", "Price"), 99.921875)
