@@ -83,19 +83,28 @@ penultimate date anchors backward generation.
 
 ## Municipal bond batch example
 
-Save the reconstructed workbook as `muni_bond_book.xlsx` next to
-`pyproject.toml`. In the VS Code PowerShell terminal, run:
+The [sample Excel workbook](examples/data/muni_book/muni_bond_book.xlsx)
+contains 20 municipal bonds. From the repo folder in VS Code PowerShell, run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e ".[excel]"
-.\.venv\Scripts\python.exe .\examples\muni_book.py --book .\muni_bond_book.xlsx --settlement 2026-12-07
+.\.venv\Scripts\python.exe .\examples\muni_book.py `
+  --book .\examples\data\muni_book\muni_bond_book.xlsx `
+  --settlement 2026-12-07
 ```
 
-Open `contract-output\muni\summary.csv` in Excel. The same folder contains the
-input, graph, and results as JSON. The graph runs `muni.price` once per CUSIP.
-The workbook supplies clean prices. The output includes accrued interest,
-dirty price, yield to maturity, yield to the first remaining call, and yield
-to worst across maturity and all listed future calls.
+The batch writes the same three JSON files as a single-bond run, all in
+`contract-output\muni`. The repository includes a completed sample run.
+
+| File | Contents |
+| --- | --- |
+| [input.json](examples/data/muni_book/input.json) | All 20 bonds, their clean prices, call schedules, and a shared settlement date |
+| [graph.json](examples/data/muni_book/graph.json) | One `muni.price` calculation applied to every position |
+| [output.json](examples/data/muni_book/output.json) | All 20 results in one file, keyed by CUSIP |
+
+Open [summary.csv](examples/data/muni_book/summary.csv) in Excel to see
+accrued interest, dirty price, yield to maturity, yield to the first remaining
+call, and yield to worst.
 
 This example uses semiannual coupons and 30/360 Bond Basis. It uses the dated
 date as the issue date because the sheet has no separate issue date, and

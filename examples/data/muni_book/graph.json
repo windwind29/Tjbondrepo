@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "pricing",
+      "operation": "muni.price"
+    }
+  ]
+}
