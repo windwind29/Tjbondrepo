@@ -22,11 +22,16 @@ class FixedRateBond(Bond):
         face_amount: float = 100.0,
         accrual_start: date | None = None,
         first_coupon_date: date | None = None,
-        last_coupon_date: date | None = None,
+        penultimate_coupon_date: date | None = None,
         payment_convention: int = ql.Following,
         end_of_month: bool = False,
         yield_payment_convention: int | None = None,
+        last_coupon_date: date | None = None,
     ) -> None:
+        if last_coupon_date is not None:
+            if penultimate_coupon_date is not None and penultimate_coupon_date != last_coupon_date:
+                raise ValueError("penultimate_coupon_date and last_coupon_date must agree")
+            penultimate_coupon_date = last_coupon_date
         dated_date = issue_date if accrual_start is None else accrual_start
         if not dated_date <= issue_date < maturity_date:
             raise ValueError("accrual_start must be on or before issue, and issue before maturity")
@@ -48,9 +53,9 @@ class FixedRateBond(Bond):
             frequency,
             end_of_month,
             first_coupon_date=first_coupon_date,
-            last_coupon_date=last_coupon_date,
+            penultimate_coupon_date=penultimate_coupon_date,
         )
-        if first_coupon_date is None and last_coupon_date is None:
+        if first_coupon_date is None and penultimate_coupon_date is None:
             day_count = ql.ActualActual(ql.ActualActual.Bond, schedule)
         else:
             # Each coupon supplies its own reference period. A schedule-wide

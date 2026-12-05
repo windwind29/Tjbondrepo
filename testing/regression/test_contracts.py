@@ -50,6 +50,17 @@ class TreasuryContractTests(unittest.TestCase):
         self.assertEqual(set(results), {"schedule"})
         self.assertEqual(results["schedule"]["cash_flows"][-1]["payment_date"], "2036-11-17")
 
+    def test_old_last_coupon_date_matches_new_penultimate_coupon_date(self) -> None:
+        position = self.input["positions"][0]
+        position["lastCouponDate"] = "2035-11-15"
+        graph = default_graph()
+        legacy = execute(self.input, graph)
+        position["penultimateCouponDate"] = position.pop("lastCouponDate")
+        self.assertEqual(execute(self.input, graph), legacy)
+        position["lastCouponDate"] = "2036-05-15"
+        with self.assertRaisesRegex(ValueError, "coupon_date and last_coupon_date must agree"):
+            execute(self.input, graph)
+
     def test_rejects_invalid_graph_references_and_cycles(self) -> None:
         graph = default_graph()
         graph["nodes"][1]["dependsOn"] = ["missing"]

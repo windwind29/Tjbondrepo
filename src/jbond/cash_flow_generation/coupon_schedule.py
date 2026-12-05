@@ -11,25 +11,27 @@ def coupon_schedule(
     end_of_month: bool,
     *,
     first_coupon_date: date | None = None,
-    last_coupon_date: date | None = None,
+    penultimate_coupon_date: date | None = None,
 ) -> ql.Schedule:
     """Generate contractual accrual dates with optional coupon anchors."""
     if first_coupon_date is not None and not accrual_start < first_coupon_date <= maturity_date:
         raise ValueError("first_coupon_date must be after accrual start and on or before maturity")
-    if last_coupon_date is not None and not accrual_start < last_coupon_date < maturity_date:
-        raise ValueError("last_coupon_date must be after accrual start and before maturity")
-    if first_coupon_date is not None and last_coupon_date is not None:
-        if first_coupon_date > last_coupon_date:
-            raise ValueError("first_coupon_date must be on or before last_coupon_date")
+    if penultimate_coupon_date is not None and not accrual_start < penultimate_coupon_date < maturity_date:
+        raise ValueError("penultimate_coupon_date must be after accrual start and before maturity")
+    if first_coupon_date is not None and penultimate_coupon_date is not None:
+        if first_coupon_date > penultimate_coupon_date:
+            raise ValueError("first_coupon_date must be on or before penultimate_coupon_date")
 
     first = ql.Date() if first_coupon_date is None else ql.Date.from_date(first_coupon_date)
-    last = ql.Date() if last_coupon_date is None else ql.Date.from_date(last_coupon_date)
+    penultimate = (
+        ql.Date() if penultimate_coupon_date is None else ql.Date.from_date(penultimate_coupon_date)
+    )
     # A non-month-end anchor takes precedence over automatic month-end alignment.
     end_of_month = end_of_month and all(
-        ql.Date.isEndOfMonth(anchor) for anchor in (first, last) if anchor != ql.Date()
+        ql.Date.isEndOfMonth(anchor) for anchor in (first, penultimate) if anchor != ql.Date()
     )
     rule = ql.DateGeneration.Backward
-    if first_coupon_date is not None and last_coupon_date is None:
+    if first_coupon_date is not None and penultimate_coupon_date is None:
         rule = ql.DateGeneration.Forward
     start = ql.Date.from_date(accrual_start)
     maturity = ql.Date.from_date(maturity_date)
@@ -55,5 +57,5 @@ def coupon_schedule(
         rule,
         end_of_month,
         first,
-        last,
+        penultimate,
     )

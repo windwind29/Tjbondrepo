@@ -50,15 +50,15 @@ class TreasuryDashboardTests(unittest.TestCase):
 
     def test_blank_coupon_dates_keep_the_existing_run(self) -> None:
         expected = dashboard_run(self.fields)
-        self.fields.update(first_coupon_date="", last_coupon_date="")
+        self.fields.update(first_coupon_date="", penultimate_coupon_date="")
         self.assertEqual(dashboard_run(self.fields), expected)
 
     def test_coupon_dates_reach_the_contract_and_change_cash_flows(self) -> None:
-        self.fields.update(first_coupon_date="2027-11-15", last_coupon_date="2035-11-15")
+        self.fields.update(first_coupon_date="2027-11-15", penultimate_coupon_date="2035-11-15")
         run = dashboard_run(self.fields)
         position = run["input"]["positions"][0]
         self.assertEqual(position["firstCouponDate"], "2027-11-15")
-        self.assertEqual(position["lastCouponDate"], "2035-11-15")
+        self.assertEqual(position["penultimateCouponDate"], "2035-11-15")
         first, *_, final, principal = run["summary"]["cash_flows"]
         self.assertEqual(first["accrual_end"], "2027-11-15")
         self.assertEqual(final["accrual_start"], "2035-11-15")

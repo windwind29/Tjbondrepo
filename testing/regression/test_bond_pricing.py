@@ -88,7 +88,7 @@ class TreasuryPricingTests(unittest.TestCase):
             maturity_date=maturity,
             coupon_rate=0.05,
             first_coupon_date=first,
-            last_coupon_date=last,
+            penultimate_coupon_date=last,
         )
         flows = bond.cash_flows()
         self.assertEqual(flows[0].accrual_end, first)

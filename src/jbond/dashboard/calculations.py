@@ -46,12 +46,12 @@ def dashboard_run(fields: dict[str, str], *, include_curve: bool = False) -> dic
         "couponRate": number(fields.get("coupon", ""), "Coupon") / 100,
         "faceAmount": number(fields.get("face", ""), "Face amount"),
     }
-    for field, key in (
-        ("first_coupon_date", "firstCouponDate"),
-        ("last_coupon_date", "lastCouponDate"),
-    ):
-        if fields.get(field):
-            position[key] = fields[field]
+    first_coupon = fields.get("first_coupon_date")
+    if first_coupon:
+        position["firstCouponDate"] = first_coupon
+    penultimate_coupon = fields.get("penultimate_coupon_date") or fields.get("last_coupon_date")
+    if penultimate_coupon:
+        position["penultimateCouponDate"] = penultimate_coupon
     mode = fields.get("solve")
     if mode == "yield":
         quote = {"type": "price", "value": clean_price(fields.get("quote", ""), "Clean price")}

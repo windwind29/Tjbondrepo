@@ -68,6 +68,7 @@ def _context(position: dict, settlement: date, quote, benchmark) -> TreasuryCont
         maturity_date=read_date(position.get("maturityDate"), "Position maturityDate"),
         accrual_start=_optional_position_date(position, "accrualStart"),
         first_coupon_date=_optional_position_date(position, "firstCouponDate"),
+        penultimate_coupon_date=_optional_position_date(position, "penultimateCouponDate"),
         last_coupon_date=_optional_position_date(position, "lastCouponDate"),
         coupon_rate=coupon,
         face_amount=face,

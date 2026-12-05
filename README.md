@@ -49,6 +49,13 @@ The script writes `input.json`, `graph.json`, and `output.json` to
 `contract-output\`. Use `--output-dir` to choose another folder. Rerunning the
 script replaces those three files.
 
+To run the Treasury example using JSON files from this generator or downloaded
+from the dashboard, pass the input and graph paths and choose an output path.
+
+```powershell
+.\.venv\Scripts\python.exe .\examples\treasury.py --input .\contract-output\input.json --graph .\contract-output\graph.json --output .\contract-output\output.json
+```
+
 **Input** contains the position, market quotes, and settlement date. **Graph**
 lists the analytics nodes and their dependencies. **Output** contains the
 results of `jbond.execute(input_document, graph_document)`, keyed by position
@@ -56,9 +63,9 @@ and node. Rates use decimals, prices are per $100 of face value, and dates use
 `YYYY-MM-DD`. The input and graph can be pasted into the dashboard and run again.
 
 For irregular coupon periods, pass `first_coupon_date` and/or
-`last_coupon_date` to `build_us_treasury`. The first date ends the opening
-period, and the last coupon before maturity starts the final period.
+`penultimate_coupon_date` to `build_us_treasury`. The first date ends the opening
+period, and the penultimate coupon date starts the final period.
 The dashboard offers both fields, and JSON uses `firstCouponDate` and
-`lastCouponDate` on the position. With both blank, the schedule runs backward
+`penultimateCouponDate` on the position. With both blank, the schedule runs backward
 from maturity as before. A first date alone anchors forward generation. A
-last date anchors backward generation.
+penultimate date anchors backward generation.

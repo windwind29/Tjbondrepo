@@ -67,13 +67,13 @@ class TreasuryCashFlowTests(unittest.TestCase):
         self.assertEqual(principal.amount, 100.0)
 
     def test_rejects_coupon_anchors_in_reverse_order(self) -> None:
-        with self.assertRaisesRegex(ValueError, "first_coupon_date must be on or before last"):
+        with self.assertRaisesRegex(ValueError, "first_coupon_date must be on or before penultimate"):
             build_us_treasury(
                 issue_date=date(2024, 3, 15),
                 maturity_date=date(2026, 7, 15),
                 coupon_rate=0.05,
                 first_coupon_date=date(2025, 6, 15),
-                last_coupon_date=date(2025, 5, 15),
+                penultimate_coupon_date=date(2025, 5, 15),
             )
 
     def test_reopening_accrues_from_the_original_coupon_date(self) -> None:
