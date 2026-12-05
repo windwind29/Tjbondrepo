@@ -102,9 +102,11 @@ The batch writes the same three JSON files as a single-bond run, all in
 | [graph.json](examples/data/muni_book/graph.json) | One `muni.price` calculation applied to every position |
 | [output.json](examples/data/muni_book/output.json) | All 20 results in one file, keyed by CUSIP |
 
-Open [summary.csv](examples/data/muni_book/summary.csv) in Excel to see
-accrued interest, dirty price, yield to maturity, yield to the first remaining
-call, and yield to worst.
+Open `contract-output\muni\results.xlsx` for the Excel results. The **Summary**
+sheet has one row per CUSIP with prices, yields, workout, and settlement. The
+**Call Yields** sheet lists the yield for each remaining call date. The
+repository includes a [sample results workbook](examples/data/muni_book/results.xlsx)
+and a flat [summary CSV](examples/data/muni_book/summary.csv).
 
 This example uses semiannual coupons and 30/360 Bond Basis. It uses the dated
 date as the issue date because the sheet has no separate issue date, and

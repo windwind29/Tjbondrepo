@@ -14,6 +14,11 @@ REQUIRED_COLUMNS = (
     "CUSIP", "MATURITY", "COUPON", "PRICE", "First Coupon",
     "Interest Accrual date", "Penultimate Coupon Date", "Call Schedule",
 )
+SUMMARY_HEADERS = (
+    "CUSIP", "Clean price", "Accrued per 100", "Dirty price",
+    "Yield to maturity (%)", "Yield to first call (%)", "Yield to worst (%)",
+    "Workout date", "Workout type", "Workout price",
+)
 
 
 def date_cell(value: object) -> date:
@@ -94,23 +99,70 @@ def read_book(path: Path, settlement: date) -> dict:
     }
 
 
+def summary_rows(output: dict):
+    for cusip, nodes in output["results"].items():
+        result = nodes["pricing"]
+        yield (
+            cusip, result["clean"], result["accrued"], result["dirty"],
+            result["yield_to_maturity"], result["yield_to_call"], result["yield_to_worst"],
+            result["workout_date"], result["workout_type"], result["workout_price"],
+        )
+
+
 def write_summary(path: Path, output: dict) -> None:
     with path.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
-        writer.writerow([
-            "CUSIP", "Clean price", "Accrued per 100", "Dirty price",
-            "Yield to maturity (%)", "Yield to first call (%)", "Yield to worst (%)",
-            "Workout date", "Workout type", "Workout price",
-        ])
-        for cusip, nodes in output["results"].items():
-            result = nodes["pricing"]
-            ytc = result["yield_to_call"]
+        writer.writerow(SUMMARY_HEADERS)
+        for (
+            cusip, clean, accrued, dirty, ytm, ytc, ytw, workout_date, workout_type, workout_price,
+        ) in summary_rows(output):
             writer.writerow([
-                cusip, f"{result['clean']:.6f}", f"{result['accrued']:.6f}",
-                f"{result['dirty']:.6f}", f"{100 * result['yield_to_maturity']:.6f}",
-                "" if ytc is None else f"{100 * ytc:.6f}", f"{100 * result['yield_to_worst']:.6f}",
-                result["workout_date"], result["workout_type"], result["workout_price"],
+                cusip, f"{clean:.6f}", f"{accrued:.6f}", f"{dirty:.6f}",
+                f"{100 * ytm:.6f}", "" if ytc is None else f"{100 * ytc:.6f}",
+                f"{100 * ytw:.6f}", workout_date, workout_type, workout_price,
             ])
+
+
+def write_results_workbook(path: Path, output: dict, settlement: date) -> None:
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill
+    from openpyxl.utils import get_column_letter
+
+    workbook = Workbook()
+    summary = workbook.active
+    summary.title = "Summary"
+    summary.append([*SUMMARY_HEADERS, "Settlement"])
+    for (
+        cusip, clean, accrued, dirty, ytm, ytc, ytw, workout_date, workout_type, workout_price,
+    ) in summary_rows(output):
+        summary.append([
+            cusip, clean, accrued, dirty, ytm, ytc, ytw, date.fromisoformat(workout_date),
+            workout_type, workout_price, settlement,
+        ])
+
+    calls = workbook.create_sheet("Call Yields")
+    calls.append(["CUSIP", "Call date", "Call price", "Yield to call (%)"])
+    for cusip, nodes in output["results"].items():
+        for call in nodes["pricing"]["call_yields"]:
+            calls.append([cusip, date.fromisoformat(call["date"]), call["price"], call["yield"]])
+
+    price, percent, day = "0.000000", "0.000000%", "yyyy-mm-dd"
+    formats = (
+        (summary, ("@", price, price, price, percent, percent, percent, day, "General", price, day)),
+        (calls, ("@", day, price, percent)),
+    )
+    for sheet, column_formats in formats:
+        sheet.freeze_panes = "B2"
+        sheet.auto_filter.ref = sheet.dimensions
+        for cell in sheet[1]:
+            cell.fill = PatternFill("solid", fgColor="193C60")
+            cell.font = Font(bold=True, color="FFFFFF")
+            sheet.column_dimensions[get_column_letter(cell.column)].width = max(16, len(cell.value) + 4)
+        for row in sheet.iter_rows(min_row=2):
+            row[0].data_type = "s"
+            for cell, number_format in zip(row, column_formats, strict=True):
+                cell.number_format = number_format
+    workbook.save(path)
 
 
 def main() -> None:
@@ -120,6 +172,9 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("contract-output/muni"))
     args = parser.parse_args()
     try:
+        results_path = args.output_dir / "results.xlsx"
+        if args.book.resolve() == results_path.resolve():
+            raise ValueError("Choose an output folder that keeps results.xlsx separate from the source book.")
         input_document = read_book(args.book, args.settlement)
         graph = {"schemaVersion": 1, "nodes": [{"id": "pricing", "operation": "muni.price"}]}
         output = execute(input_document, graph)
@@ -128,6 +183,7 @@ def main() -> None:
             path = args.output_dir / f"{name}.json"
             path.write_text(json.dumps(document, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         write_summary(args.output_dir / "summary.csv", output)
+        write_results_workbook(results_path, output, args.settlement)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Could not run the municipal book: {error}\n")
     print(f"Priced {len(output['results'])} positions. Files written to {args.output_dir}")
