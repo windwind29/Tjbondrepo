@@ -38,23 +38,34 @@ cash flows, clean and dirty price, and yield.
 
 ## JSON contracts
 
-Generate the same three documents used by the dashboard's **JSON contracts**
-view with the [Python example](examples/json_contracts.py).
+### Get the input and graph
+
+- **From the dashboard**: On **Analytics**, click **Calculate**. Open **JSON contracts**
+  and click **Load form run**. Click **Download** next to **Input JSON** and
+  **Graph JSON**, then save `input.json` and `graph.json` in a `contract-output`
+  folder next to `pyproject.toml`.
+- **From Python**: Run the [JSON generator](examples/json_contracts.py) in the
+  VS Code PowerShell terminal. It creates `contract-output` and writes
+  `input.json`, `graph.json`, and `output.json` there. Rerunning it replaces
+  those three files.
+
+  ```powershell
+  .\.venv\Scripts\python.exe .\examples\json_contracts.py
+  ```
+
+### Run the Treasury example with those files
+
+From the folder containing `pyproject.toml`, run:
 
 ```powershell
-.\.venv\Scripts\python.exe .\examples\json_contracts.py
+.\.venv\Scripts\python.exe .\examples\treasury.py `
+  --input .\contract-output\input.json `
+  --graph .\contract-output\graph.json `
+  --output .\contract-output\replayed-output.json
 ```
 
-The script writes `input.json`, `graph.json`, and `output.json` to
-`contract-output\`. Use `--output-dir` to choose another folder. Rerunning the
-script replaces those three files.
-
-To run the Treasury example using JSON files from this generator or downloaded
-from the dashboard, pass the input and graph paths and choose an output path.
-
-```powershell
-.\.venv\Scripts\python.exe .\examples\treasury.py --input .\contract-output\input.json --graph .\contract-output\graph.json --output .\contract-output\output.json
-```
+Open `contract-output\replayed-output.json` in VS Code. With the example
+inputs, the street yield under `pricing` is about `0.05064212` (**5.064212%**).
 
 **Input** contains the position, market quotes, and settlement date. **Graph**
 lists the analytics nodes and their dependencies. **Output** contains the
