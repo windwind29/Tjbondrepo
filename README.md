@@ -54,7 +54,7 @@ repayment as separate cash-flow rows.
 ```python
 from datetime import date
 
-from jbond import build_us_treasury, price_from_yield, yield_from_price
+from jbond import build_us_treasury, format_cash_flows, price_from_yield, yield_from_price
 
 bond = build_us_treasury(
     issue_date=date(2024, 5, 15),
@@ -64,6 +64,7 @@ bond = build_us_treasury(
 )
 settlement = bond.settlement_date(date(2025, 3, 3))
 remaining_cash_flows = bond.cash_flows(after=settlement)
+print(format_cash_flows(remaining_cash_flows))
 prices = price_from_yield(bond, 0.045, settlement)
 ytm = yield_from_price(bond, prices.clean, settlement)
 ```
@@ -73,7 +74,9 @@ use the supplied face amount. Prices and accrued interest are per $100 face
 value. Multiply the dirty price by face amount divided by 100 to obtain the
 settlement amount. The cash-flow cutoff excludes payments on the cutoff date.
 Omit it to see the full schedule, or supply `accrual_start` when the interest
-accrual start predates the issue date.
+accrual start predates the issue date. `format_cash_flows` returns a text table
+with payment dates, coupon accrual dates, and amounts in the bond's currency.
+Principal rows have blank accrual dates and appear separately from coupons.
 
 The Treasury builder uses semiannual coupons and yield compounding, Actual/Actual
 (Bond), T+1 settlement, and QuantLib's U.S. Government Bond calendar. Treasury

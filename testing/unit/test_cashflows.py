@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from jbond import CashFlowType, build_us_treasury
+from jbond import CashFlowType, build_us_treasury, format_cash_flows
 
 
 class TreasuryCashFlowTests(unittest.TestCase):
@@ -37,6 +37,21 @@ class TreasuryCashFlowTests(unittest.TestCase):
         self.assertEqual(
             self.bond.settlement_date(date(2025, 7, 3)), date(2025, 7, 7)
         )
+
+    def test_display_preserves_coupon_and_principal_rows(self) -> None:
+        flows = self.bond.cash_flows(after=date(2028, 11, 15))
+        header, coupon, principal = format_cash_flows(iter(flows)).splitlines()
+
+        self.assertIn("Accrual start", header)
+        self.assertEqual(
+            coupon.split(), ["2029-05-15", "Coupon", "2028-11-15", "2029-05-15", "21.25"]
+        )
+        self.assertEqual(principal.split(), ["2029-05-15", "Principal", "1,000.00"])
+        self.assertEqual(len(header), len(coupon))
+        self.assertEqual(len(header), len(principal))
+
+    def test_display_empty_schedule(self) -> None:
+        self.assertEqual(format_cash_flows(()), "No cash flows.")
 
     def test_reopening_accrues_from_the_original_coupon_date(self) -> None:
         reopening = build_us_treasury(

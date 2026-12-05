@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from jbond import build_us_treasury, price_from_yield, yield_from_price
+from jbond import build_us_treasury, format_cash_flows, price_from_yield, yield_from_price
 
 
 def main() -> None:
@@ -20,9 +20,9 @@ def main() -> None:
 
     print(f"4.25% Treasury note due 2029-05-15 | Face amount USD {face_amount:,.2f}")
     print(f"Settlement {settlement} | Input yield {input_yield:.4%}")
-    print(f"{'Payment date':<14} {'Type':<10} {'Amount (USD)':>12}")
-    for payment in bond.cash_flows(after=settlement):
-        print(f"{payment.payment_date!s:<14} {payment.kind.value:<10} {payment.amount:>12,.2f}")
+    print()
+    print(format_cash_flows(bond.cash_flows(after=settlement)))
+    print()
 
     print(f"Clean price per 100  {prices.clean:>10.6f}")
     print(f"Accrued per 100      {prices.accrued:>10.6f}")
