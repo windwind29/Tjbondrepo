@@ -1,0 +1,93 @@
+import csv
+from datetime import date
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import MagicMock, Mock, call
+
+from validation.bloomberg_bonds import read_requests, reference_data, write_outputs
+
+
+class BloombergValidationTests(unittest.TestCase):
+    def test_csv_preserves_cusips_and_builds_calculation_overrides(self) -> None:
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "cusips.csv"
+            path.write_text(
+                "CUSIP,yellow_key,clean_price,settlement_date\n"
+                "011432BU4,Muni,81.922,2026-12-07\n"
+                "91282CRX1,,,\n",
+                encoding="utf-8-sig",
+            )
+            muni, treasury = read_requests(path, None)
+        self.assertEqual(muni.security, "011432BU4 Muni")
+        self.assertEqual(muni.overrides(), {"YAS_BOND_PX": "81.922", "SETTLE_DT": "20261207"})
+        self.assertEqual(treasury.security, "/cusip/91282CRX1")
+        self.assertEqual(treasury.overrides(), {})
+
+    def test_reference_request_retains_partial_response_data_and_errors(self) -> None:
+        def event(kind, payload):
+            result = MagicMock()
+            result.eventType.return_value = kind
+            result.__iter__.return_value = iter([Mock(toPy=Mock(return_value=payload))])
+            return result
+
+        queue = Mock()
+        queue.nextEvent.side_effect = [
+            event(1, {"securityData": [{
+                "security": "canonical-name-returned-by-bloomberg",
+                "sequenceNumber": 1,
+                "fieldData": {"MATURITY": date(2047, 6, 15)},
+                "fieldExceptions": [{"fieldId": "PX_LAST", "errorInfo": {"category": "NOT_ENTITLED"}}],
+            }]}),
+            event(2, {"securityData": [{
+                "security": "91282CRX1 Govt",
+                "sequenceNumber": 0,
+                "securityError": {"message": "Example security error"},
+            }]}),
+        ]
+        sdk = SimpleNamespace(
+            EventQueue=lambda: queue,
+            Event=SimpleNamespace(PARTIAL_RESPONSE=1, RESPONSE=2, TIMEOUT=3, REQUEST_STATUS=4),
+        )
+        session, service = Mock(), Mock()
+        results = reference_data(
+            sdk, session, service, ["91282CRX1 Govt", "011432BU4 Muni"],
+            ("MATURITY", "PX_LAST"), 5, {"SETTLE_DT": "20261207"},
+        )
+        request = service.createRequest.return_value
+        self.assertIn(call.getElement("securities"), request.mock_calls)
+        self.assertIn(call.getElement().appendValue("011432BU4 Muni"), request.mock_calls)
+        self.assertIn(
+            call.getElement().appendElement().setElement("value", "20261207"), request.mock_calls
+        )
+        self.assertEqual(results[0]["security_error"]["message"], "Example security error")
+        self.assertEqual(results[1]["fields"], {"MATURITY": date(2047, 6, 15), "PX_LAST": None})
+        self.assertEqual(results[1]["field_errors"]["PX_LAST"]["category"], "NOT_ENTITLED")
+        queue.purge.assert_called_once()
+
+    def test_exports_snapshot_and_calculation_in_distinct_columns(self) -> None:
+        rows = [{
+            "cusip": "011432BU4", "security": "011432BU4 Muni", "clean_price": 81.922,
+            "settlement_date": "2026-12-07", "overrides": {"YAS_BOND_PX": "81.922"},
+            "snapshot": {
+                "fields": {"MATURITY": date(2047, 6, 15), "YAS_BOND_YLD": 5.5},
+                "field_errors": {}, "security_error": None,
+            },
+            "calculation": {
+                "fields": {"YAS_BOND_YLD": 5.47763},
+                "field_errors": {}, "security_error": None,
+            },
+        }]
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            write_outputs(path, rows, ("MATURITY", "YAS_BOND_YLD"), ("YAS_BOND_YLD",))
+            payload = json.loads((path / "bloomberg.json").read_text(encoding="utf-8"))
+            with (path / "bloomberg.csv").open(encoding="utf-8-sig", newline="") as source:
+                row, = csv.DictReader(source)
+        self.assertEqual(row["CUSIP"], "011432BU4")
+        self.assertEqual(row["MATURITY"], "2047-06-15")
+        self.assertEqual(row["YAS_BOND_YLD"], "5.5")
+        self.assertEqual(row["CALC_YAS_BOND_YLD"], "5.47763")
+        self.assertEqual(payload["results"]["011432BU4"]["overrides"], {"YAS_BOND_PX": "81.922"})

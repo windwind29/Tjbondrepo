@@ -112,3 +112,8 @@ This example uses semiannual coupons and 30/360 Bond Basis. It uses the dated
 date as the issue date because the sheet has no separate issue date, and
 reports prices and accrued interest per $100 face. Use the settlement date
 that applies to your own quotes.
+
+## Bloomberg validation
+
+The [Windows validation guide](validation/README.md) shows how to pull Bloomberg
+bond terms, quotes, and analytics from a CUSIP list into CSV and JSON.

@@ -4,3 +4,4 @@ __pycache__/
 build/
 dist/
 /contract-output/
+/validation/output/
