@@ -15,3 +15,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "jbond.dashboard" = ["*.html", "*.css", "*.js"]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1,<4"]

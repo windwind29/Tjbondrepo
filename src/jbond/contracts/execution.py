@@ -1,7 +1,11 @@
 from graphlib import CycleError, TopologicalSorter
 
-from .data_model import _context, _identifier, _object, _versioned, read_date
-from .treasury import OPERATIONS
+from .data_model import MunicipalContext, _context, _identifier, _object, _versioned, read_date
+from .municipal import price_municipal
+from .treasury import OPERATIONS as TREASURY_OPERATIONS
+
+
+OPERATIONS = {**TREASURY_OPERATIONS, "muni.price": (price_municipal, ())}
 
 
 def default_graph() -> dict:
@@ -61,7 +65,7 @@ def _execution_plan(graph: dict) -> list[tuple[str, str, list[str]]]:
 
 
 def execute(input_document: dict, graph_document: dict) -> dict:
-    """Execute a Treasury analytics graph for each position and return a JSON-ready document."""
+    """Execute an analytics graph for each position and return a JSON-ready document."""
     data = _versioned(input_document, "Input")
     config = _object(data.get("runConfig"), "runConfig")
     settlement = read_date(config.get("settlementDate"), "runConfig.settlementDate")
@@ -84,6 +88,8 @@ def execute(input_document: dict, graph_document: dict) -> dict:
             operations = {}
             node_results = {}
             for name, operation, dependencies in plan:
+                if operation.startswith("muni.") != isinstance(context, MunicipalContext):
+                    raise ValueError(f"{operation} does not support {position['instrumentType']}.")
                 inputs = {operations[key]: node_results[key] for key in dependencies}
                 node_results[name] = OPERATIONS[operation][0](context, inputs)
                 operations[name] = operation

@@ -6,13 +6,16 @@ from .contracts import default_graph, execute
 from .instrument.bond.api.bond_builder import build_us_treasury
 from .instrument.bond.api.yield_discount_margin import price_from_yield, yield_from_price
 from .instrument.bond.fixed_rate import FixedRateBond
+from .instrument.bond.municipal import Call, MunicipalBond
 from .pricing_models.pricing_engines.analytic import BondPrices
 
 __all__ = [
     "BondPrices",
     "CashFlow",
     "CashFlowType",
+    "Call",
     "FixedRateBond",
+    "MunicipalBond",
     "build_us_treasury",
     "default_graph",
     "execute",

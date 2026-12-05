@@ -1,8 +1,8 @@
 # Jbond Library
 
-QuantLib-backed Python analytics for fixed-rate U.S. Treasuries. Calculate
-price, yield, benchmark spread, risk, settlement amounts, and cash flows in
-Python or in the **ORCA bond** dashboard.
+QuantLib-backed Python analytics for fixed-rate U.S. Treasury and municipal
+bonds. The **ORCA bond** dashboard shows Treasury price, yield, benchmark
+spread, risk, settlement amounts, and cash flows.
 
 ## Treasury dashboard
 
@@ -80,3 +80,24 @@ The dashboard offers both fields, and JSON uses `firstCouponDate` and
 `penultimateCouponDate` on the position. With both blank, the schedule runs backward
 from maturity as before. A first date alone anchors forward generation. A
 penultimate date anchors backward generation.
+
+## Municipal bond batch example
+
+Save the reconstructed workbook as `muni_bond_book.xlsx` next to
+`pyproject.toml`. In the VS Code PowerShell terminal, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[excel]"
+.\.venv\Scripts\python.exe .\examples\muni_book.py --book .\muni_bond_book.xlsx --settlement 2026-12-07
+```
+
+Open `contract-output\muni\summary.csv` in Excel. The same folder contains the
+input, graph, and results as JSON. The graph runs `muni.price` once per CUSIP.
+The workbook supplies clean prices. The output includes accrued interest,
+dirty price, yield to maturity, yield to the first remaining call, and yield
+to worst across maturity and all listed future calls.
+
+This example uses semiannual coupons and 30/360 Bond Basis. It uses the dated
+date as the issue date because the sheet has no separate issue date, and
+reports prices and accrued interest per $100 face. Use the settlement date
+that applies to your own quotes.
