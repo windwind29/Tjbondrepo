@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jbond"
+version = "0.1.0"
+description = "QuantLib-backed fixed-income cash flows and bond analytics"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["QuantLib>=1.38,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
