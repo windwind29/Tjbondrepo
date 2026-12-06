@@ -1,3 +1,5 @@
+from importlib.resources import files
+import json
 from math import isfinite
 import re
 
@@ -34,12 +36,39 @@ def clean_price(value: str, label: str) -> float:
 
 
 
+def municipal_graph() -> dict:
+    return {"schemaVersion": 1, "nodes": [{"id": "pricing", "operation": "muni.price"}]}
+
+
+def portfolio_run() -> dict:
+    book = json.loads(files(__package__).joinpath("muni_book.json").read_text(encoding="utf-8"))
+    return {
+        "positions": book["positions"],
+        "quotes": book["marketData"]["quotes"],
+        "settlementDate": book["runConfig"]["settlementDate"],
+        "results": execute(book, municipal_graph())["results"],
+    }
+
+
+def call_schedule(value: str) -> list[dict]:
+    calls = []
+    for line_number, line in enumerate(value.splitlines(), start=1):
+        if line.strip():
+            day, separator, price = line.partition(",")
+            if not separator:
+                raise ValueError(f"Call schedule line {line_number} must use YYYY-MM-DD, price.")
+            calls.append({"date": day.strip(), "price": number(price, f"Call price on line {line_number}")})
+    return calls
+
+
 def dashboard_run(fields: dict[str, str], *, include_curve: bool = False) -> dict:
     """Convert the form's display units to the JSON contracts and execute them."""
-    position_id = "treasury"
+    instrument_type = fields.get("instrument_type", "usTreasury")
+    municipal = instrument_type == "usMunicipal"
+    position_id = fields.get("position_id") or ("municipal" if municipal else "treasury")
     position = {
         "positionId": position_id,
-        "instrumentType": "usTreasury",
+        "instrumentType": instrument_type,
         "issueDate": fields.get("issue", ""),
         "maturityDate": fields.get("maturity", ""),
         "accrualStart": fields.get("accrual_start") or None,
@@ -52,6 +81,8 @@ def dashboard_run(fields: dict[str, str], *, include_curve: bool = False) -> dic
     penultimate_coupon = fields.get("penultimate_coupon_date") or fields.get("last_coupon_date")
     if penultimate_coupon:
         position["penultimateCouponDate"] = penultimate_coupon
+    if municipal:
+        position["callSchedule"] = call_schedule(fields.get("call_schedule", ""))
     mode = fields.get("solve")
     if mode == "yield":
         quote = {"type": "price", "value": clean_price(fields.get("quote", ""), "Clean price")}
@@ -61,7 +92,7 @@ def dashboard_run(fields: dict[str, str], *, include_curve: bool = False) -> dic
         raise ValueError("Choose whether to calculate yield or price.")
 
     benchmarks = {}
-    mode = fields.get("benchmark_mode")
+    mode = "none" if municipal else fields.get("benchmark_mode")
     if mode == "same_bond":
         benchmarks[position_id] = {
             "type": "price",
@@ -82,8 +113,10 @@ def dashboard_run(fields: dict[str, str], *, include_curve: bool = False) -> dic
         "positions": [position],
         "runConfig": {"settlementDate": fields.get("settlement", "")},
     }
-    graph = default_graph()
-    if not include_curve:
+    graph = municipal_graph() if municipal else default_graph()
+    if municipal:
+        graph["nodes"].append({"id": "details", "operation": "muni.details", "dependsOn": ["pricing"]})
+    elif not include_curve:
         graph["nodes"] = [
             node for node in graph["nodes"] if node["operation"] != "treasury.priceYieldCurve"
         ]

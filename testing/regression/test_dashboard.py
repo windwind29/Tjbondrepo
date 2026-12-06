@@ -1,6 +1,8 @@
+import json
+from pathlib import Path
 import unittest
 
-from jbond.dashboard.calculations import analyze_treasury, clean_price, dashboard_run
+from jbond.dashboard.calculations import analyze_treasury, clean_price, dashboard_run, portfolio_run
 
 
 class TreasuryDashboardTests(unittest.TestCase):
@@ -65,6 +67,39 @@ class TreasuryDashboardTests(unittest.TestCase):
         self.assertAlmostEqual(first["amount"], 50_000)
         self.assertAlmostEqual(final["amount"], 50_000)
         self.assertEqual(principal["amount"], 1_000_000)
+
+    def test_portfolio_matches_the_published_book_and_workouts(self) -> None:
+        folder = Path(__file__).resolve().parents[2] / "examples" / "data" / "muni_book"
+        book = json.loads((folder / "input.json").read_text(encoding="utf-8"))
+        recorded = json.loads((folder / "output.json").read_text(encoding="utf-8"))["results"]
+        portfolio = portfolio_run()
+        self.assertEqual(portfolio["positions"], book["positions"])
+        self.assertEqual(portfolio["quotes"], book["marketData"]["quotes"])
+        self.assertEqual(portfolio["settlementDate"], book["runConfig"]["settlementDate"])
+        self.assertEqual(len(portfolio["results"]), 20)
+        for cusip, nodes in portfolio["results"].items():
+            with self.subTest(cusip=cusip):
+                pricing = nodes["pricing"]
+                expected = recorded[cusip]["pricing"]
+                self.assertEqual(pricing["workout_date"], expected["workout_date"])
+                self.assertEqual(pricing["workout_type"], expected["workout_type"])
+                self.assertAlmostEqual(pricing["yield_to_worst"], expected["yield_to_worst"], places=8)
+
+    def test_custom_municipal_run_keeps_workouts_and_maturity_cash_flows(self) -> None:
+        self.fields.update(
+            position_id="test-note", instrument_type="usMunicipal",
+            issue="2025-05-01", accrual_start="", maturity="2027-05-01",
+            settlement="2025-05-01", quote="103", coupon="5", face="1000",
+            call_schedule="2026-05-01, 100",
+        )
+        run = dashboard_run(self.fields)
+        summary = run["summary"]
+        self.assertEqual(run["input"]["positions"][0]["positionId"], "test-note")
+        self.assertEqual([node["operation"] for node in run["graph"]["nodes"]], ["muni.price", "muni.details"])
+        self.assertEqual(summary["workout_date"], "2026-05-01")
+        self.assertEqual(summary["workout_type"], "call")
+        self.assertAlmostEqual(summary["invoice"], 1030)
+        self.assertEqual(summary["cash_flows"][-1]["payment_date"], "2027-05-03")
 
     def test_accepts_half_and_eighth_ticks_and_rejects_invalid_quotes(self) -> None:
         self.assertEqual(clean_price("99-29+", "Price"), 99.921875)

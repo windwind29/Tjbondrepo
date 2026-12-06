@@ -1,5 +1,6 @@
 from .data_model import MunicipalContext, _number, _object
 from ..instrument.bond.api.yield_discount_margin import price_from_yield, yield_from_price
+from .fixed_income import cash_flow_details, invoice_details, risk_details
 
 
 def price_municipal(context: MunicipalContext, dependencies: dict) -> dict:
@@ -40,4 +41,16 @@ def price_municipal(context: MunicipalContext, dependencies: dict) -> dict:
         "workout_price": worst["price"],
         "workout_type": "maturity" if worst is maturity else "call",
         "call_yields": calls,
+    }
+
+
+def municipal_details(context: MunicipalContext, dependencies: dict) -> dict:
+    pricing = dependencies["muni.price"]
+    ytm = pricing["yield_to_maturity"]
+    return {
+        "annual_yield": ytm * (1 + ytm / 4),
+        "current_yield": context.coupon * 100 / pricing["clean"],
+        **risk_details(context.bond, ytm, context.settlement, pricing["dirty"], context.face),
+        **invoice_details(context.face, pricing["clean"], pricing["accrued"]),
+        **cash_flow_details(context.bond, context.settlement),
     }

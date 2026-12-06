@@ -1,8 +1,8 @@
 # Jbond Library
 
 QuantLib-backed Python analytics for fixed-rate U.S. Treasury and municipal
-bonds. The **ORCA bond** dashboard shows Treasury price, yield, benchmark
-spread, risk, settlement amounts, and cash flows.
+bonds. The **ORCA bond** dashboard includes single-bond analytics and a
+municipal portfolio view.
 
 ## Treasury dashboard
 
@@ -25,6 +25,12 @@ spread, risk, settlement amounts, and cash flows.
 
 The install command includes QuantLib. If `py` is unavailable, use
 `python -m venv .venv` with Python 3.10 or newer.
+
+Open **Portfolio** for the 20-bond example, or select a CUSIP in
+**Bond Analytics**. Selecting a bond loads its book terms and quote and runs
+the calculation. You can change its price or yield, settlement, and face amount.
+Select **Customized bond** to enter your own Treasury or municipal terms.
+For a customized muni with calls, enter one `YYYY-MM-DD, price` pair per line.
 
 ## Run the Treasury example
 

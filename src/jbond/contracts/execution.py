@@ -1,11 +1,15 @@
 from graphlib import CycleError, TopologicalSorter
 
 from .data_model import MunicipalContext, _context, _identifier, _object, _versioned, read_date
-from .municipal import price_municipal
+from .municipal import municipal_details, price_municipal
 from .treasury import OPERATIONS as TREASURY_OPERATIONS
 
 
-OPERATIONS = {**TREASURY_OPERATIONS, "muni.price": (price_municipal, ())}
+OPERATIONS = {
+    **TREASURY_OPERATIONS,
+    "muni.price": (price_municipal, ()),
+    "muni.details": (municipal_details, ("muni.price",)),
+}
 
 
 def default_graph() -> dict:

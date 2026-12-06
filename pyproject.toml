@@ -14,7 +14,7 @@ dependencies = ["QuantLib>=1.38,<2"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"jbond.dashboard" = ["*.html", "*.css", "*.js"]
+"jbond.dashboard" = ["*.html", "*.css", "*.js", "muni_book.json"]
 
 [project.optional-dependencies]
 excel = ["openpyxl>=3.1,<4"]

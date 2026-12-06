@@ -1,6 +1,6 @@
-from ..instrument.bond.api.yield_based_risk import yield_based_risk
 from ..instrument.bond.api.yield_discount_margin import price_from_yield, yield_from_price
 from .data_model import TreasuryContext, _number, _object, read_date
+from .fixed_income import cash_flow_details, invoice_details, risk_details
 
 
 def _pricing(context: TreasuryContext, dependencies: dict) -> dict:
@@ -25,27 +25,12 @@ def _pricing(context: TreasuryContext, dependencies: dict) -> dict:
 
 def _risk(context: TreasuryContext, dependencies: dict) -> dict:
     pricing = dependencies["treasury.price"]
-    risk = yield_based_risk(context.bond, pricing["yield"], context.settlement)
-    par_risk = pricing["dirty"] * risk.modified_duration / 100
-    return {
-        "modified_duration": risk.modified_duration,
-        "convexity": risk.convexity,
-        "par_risk": par_risk,
-        "dv01": par_risk * context.face * 0.0001,
-    }
+    return risk_details(context.bond, pricing["yield"], context.settlement, pricing["dirty"], context.face)
 
 
 def _invoice(context: TreasuryContext, dependencies: dict) -> dict:
     pricing = dependencies["treasury.price"]
-    scale = context.face / 100
-    principal = round(pricing["clean"] * scale, 2)
-    accrued_cash = round(pricing["accrued"] * scale, 2)
-    return {
-        "face": context.face,
-        "principal": principal,
-        "accrued_cash": accrued_cash,
-        "invoice": round(principal + accrued_cash, 2),
-    }
+    return invoice_details(context.face, pricing["clean"], pricing["accrued"])
 
 
 def _spread(context: TreasuryContext, dependencies: dict) -> dict:
@@ -80,18 +65,7 @@ def _curve(context: TreasuryContext, dependencies: dict) -> dict:
 
 
 def _cash_flows(context: TreasuryContext, dependencies: dict) -> dict:
-    return {
-        "cash_flows": [
-            {
-                "payment_date": flow.payment_date.isoformat(),
-                "kind": flow.kind.value.title(),
-                "accrual_start": str(flow.accrual_start or ""),
-                "accrual_end": str(flow.accrual_end or ""),
-                "amount": flow.amount,
-            }
-            for flow in context.bond.cash_flows(after=context.settlement)
-        ],
-    }
+    return cash_flow_details(context.bond, context.settlement)
 
 
 # Operations declare which result types they need. The graph binds those types to node IDs.

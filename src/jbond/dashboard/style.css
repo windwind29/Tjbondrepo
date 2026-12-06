@@ -15,7 +15,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; }
 h1, h2, h3, p { margin: 0; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 .shell { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
 .masthead {
   color: #f2f8f3;
@@ -53,11 +53,13 @@ h3 { font-size: .96rem; }
 .text-button:hover { text-decoration: underline; }
 label { display: block; min-width: 0; margin-top: 12px; font-size: .8rem; font-weight: 650; }
 label small, .detail small { color: var(--muted); font-weight: 500; font-size: .75rem; margin-left: 3px; }
-input, select {
+input, select, .inputs textarea {
   display: block; width: 100%; min-width: 0; min-height: 40px; padding: 8px 9px;
   margin-top: 5px; background: #f8faf8; border: 1px solid #d2dfd5;
   border-radius: 6px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums;
 }
+.inputs textarea { resize: vertical; }
+.inputs [readonly] { color: var(--muted); background: #eff4ef; }
 :focus-visible { outline: 2px solid #2b854f; outline-offset: 2px; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
 .benchmark-fields { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 15px; }
@@ -94,7 +96,18 @@ th:last-child, td:last-child { text-align: right; }
 tbody tr:nth-child(even) { background: #f7faf7; }
 .footer { padding: 22px 0; color: var(--muted); font-size: .82rem; }
 
-.contract-workspace { margin-top: -37px; }
+.contract-workspace, .portfolio-workspace { margin-top: -37px; }
+.portfolio-panel { padding: 22px; }
+.portfolio-panel h2 { font-size: 1.3rem; }
+.portfolio-table { max-height: 570px; }
+.portfolio-table th:nth-child(n+3):nth-child(-n+8),
+.portfolio-table td:nth-child(n+3):nth-child(-n+8) { text-align: right; }
+.portfolio-table th:last-child, .portfolio-table td:last-child { text-align: left; }
+.cusip-button { font-size: .91rem; white-space: nowrap; }
+.workout-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #eef3ef; }
+.workout-badge[data-workout="call"] { color: #6b4115; background: #f9ebd4; }
+#portfolio-status { margin-top: 12px; color: var(--muted); }
+#portfolio-status:empty { display: none; }
 .contract-header {
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   padding: 18px 20px;
@@ -129,10 +142,15 @@ tbody tr:nth-child(even) { background: #f7faf7; }
   .kpi output { font-size: clamp(1.1rem, 4.3vw, 1.8rem); }
 }
 @media (max-width: 440px) {
+  .topbar { height: auto; min-height: 62px; padding: 12px 0 8px; flex-wrap: wrap; gap: 9px; }
+  .view-nav { width: 100%; }
+  .view-nav button { padding: 6px 8px; }
   .kpis { gap: 7px; }
   .kpi { padding: 10px; }
   .kpi h2, .kpi p { font-size: .76rem; }
   .details-grid { grid-template-columns: minmax(0, 1fr); }
   .contract-header { align-items: stretch; flex-direction: column; }
   .contract-actions { justify-content: space-between; }
+  .portfolio-panel { padding: 14px; }
+  .portfolio-panel .panel-heading { display: block; }
 }

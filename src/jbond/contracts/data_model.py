@@ -64,6 +64,8 @@ class MunicipalContext:
     bond: MunicipalBond
     settlement: date
     market_quote: object
+    coupon: float
+    face: float
 
 
 def _context(position: dict, settlement: date, quote, benchmark) -> TreasuryContext | MunicipalContext:
@@ -95,5 +97,5 @@ def _context(position: dict, settlement: date, quote, benchmark) -> TreasuryCont
                 read_date(entry.get("date"), "Call date"),
                 _number(entry.get("price"), "Call price"),
             ))
-        return MunicipalContext(MunicipalBond(**terms, calls=calls), settlement, quote)
+        return MunicipalContext(MunicipalBond(**terms, calls=calls), settlement, quote, coupon, face)
     raise ValueError("instrumentType must be usTreasury or usMunicipal.")

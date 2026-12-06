@@ -5,7 +5,7 @@ import json
 
 from jbond.contracts import execute
 
-from .calculations import analyze_treasury, dashboard_run
+from .calculations import analyze_treasury, dashboard_run, portfolio_run
 
 
 ASSETS = {
@@ -25,7 +25,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:
-        asset = ASSETS.get(self.path.split("?", 1)[0])
+        path = self.path.split("?", 1)[0]
+        if path == "/portfolio":
+            try:
+                body = json.dumps(portfolio_run(), allow_nan=False).encode()
+            except (ValueError, OSError, ArithmeticError) as error:
+                self.respond(500, "application/json", json.dumps({"error": str(error)}).encode())
+            else:
+                self.respond(200, "application/json", body)
+            return
+        asset = ASSETS.get(path)
         if asset is None:
             self.send_error(404)
             return
@@ -57,7 +66,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the Jbond Treasury dashboard")
+    parser = argparse.ArgumentParser(description="Run the Jbond bond analytics dashboard")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=3000)
     options = parser.parse_args()

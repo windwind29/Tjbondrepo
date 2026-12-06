@@ -1,0 +1,1441 @@
+{
+  "schemaVersion": 1,
+  "marketData": {
+    "quotes": {
+      "011432BU4": {
+        "type": "price",
+        "value": 81.922
+      },
+      "60416TD96": {
+        "type": "price",
+        "value": 87.951
+      },
+      "312391AZ8": {
+        "type": "price",
+        "value": 78.83
+      },
+      "052477ED4": {
+        "type": "price",
+        "value": 102.275
+      },
+      "819071SM4": {
+        "type": "price",
+        "value": 99.453
+      },
+      "44244CWK9": {
+        "type": "price",
+        "value": 103.412
+      },
+      "54811BX71": {
+        "type": "price",
+        "value": 95.264
+      },
+      "54811GU24": {
+        "type": "price",
+        "value": 103.156
+      },
+      "613603K73": {
+        "type": "price",
+        "value": 92.633
+      },
+      "613603G94": {
+        "type": "price",
+        "value": 91.259
+      },
+      "613603L64": {
+        "type": "price",
+        "value": 78.812
+      },
+      "052477YB6": {
+        "type": "price",
+        "value": 104.208
+      },
+      "052477DY9": {
+        "type": "price",
+        "value": 104.199
+      },
+      "052477EA0": {
+        "type": "price",
+        "value": 102.715
+      },
+      "052477EH5": {
+        "type": "price",
+        "value": 100.933
+      },
+      "052477MN3": {
+        "type": "price",
+        "value": 103.801
+      },
+      "64972KJH9": {
+        "type": "price",
+        "value": 88.248
+      },
+      "64966WNP8": {
+        "type": "price",
+        "value": 98.375
+      },
+      "64966WNQ6": {
+        "type": "price",
+        "value": 97.5
+      },
+      "988514DE2": {
+        "type": "price",
+        "value": 97.144
+      }
+    }
+  },
+  "positions": [
+    {
+      "positionId": "011432BU4",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2022-02-09",
+      "accrualStart": "2022-02-09",
+      "maturityDate": "2047-06-15",
+      "couponRate": 0.04,
+      "faceAmount": 100,
+      "firstCouponDate": "2022-06-15",
+      "penultimateCouponDate": "2046-12-15",
+      "callSchedule": [
+        {
+          "date": "2032-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2033-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2034-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2035-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2036-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2037-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2038-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2039-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2040-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2041-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2042-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2043-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2044-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2045-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2046-06-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "60416TD96",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2023-03-09",
+      "accrualStart": "2023-03-09",
+      "maturityDate": "2043-07-01",
+      "couponRate": 0.043,
+      "faceAmount": 100,
+      "firstCouponDate": "2023-07-01",
+      "penultimateCouponDate": "2043-01-01",
+      "callSchedule": [
+        {
+          "date": "2032-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2033-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2034-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-07-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-07-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "312391AZ8",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2024-09-26",
+      "accrualStart": "2024-09-26",
+      "maturityDate": "2048-04-01",
+      "couponRate": 0.04,
+      "faceAmount": 100,
+      "firstCouponDate": "2025-04-01",
+      "penultimateCouponDate": "2047-10-01",
+      "callSchedule": [
+        {
+          "date": "2033-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2034-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-10-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-10-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "052477ED4",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2020-11-10",
+      "accrualStart": "2020-11-10",
+      "maturityDate": "2035-11-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2021-05-15",
+      "penultimateCouponDate": "2035-05-15",
+      "callSchedule": [
+        {
+          "date": "2030-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2031-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2032-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2033-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2034-11-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "819071SM4",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2024-04-25",
+      "accrualStart": "2024-04-25",
+      "maturityDate": "2054-12-15",
+      "couponRate": 0.0525,
+      "faceAmount": 100,
+      "firstCouponDate": "2024-12-15",
+      "penultimateCouponDate": "2054-06-15",
+      "callSchedule": [
+        {
+          "date": "2034-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2035-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2036-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2037-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2038-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2039-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2040-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2041-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2042-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2043-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2044-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2045-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2046-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2047-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2048-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2049-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2050-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2051-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2052-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2053-06-15",
+          "price": 100.0
+        },
+        {
+          "date": "2054-06-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "44244CWK9",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2020-08-19",
+      "accrualStart": "2020-08-19",
+      "maturityDate": "2033-11-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2020-11-15",
+      "penultimateCouponDate": "2033-05-15",
+      "callSchedule": [
+        {
+          "date": "2030-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2031-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2032-11-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "54811BX71",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2026-03-26",
+      "accrualStart": "2026-03-26",
+      "maturityDate": "2047-05-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2026-11-15",
+      "penultimateCouponDate": "2046-11-15",
+      "callSchedule": [
+        {
+          "date": "2035-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2036-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2037-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2038-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2039-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2040-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2041-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2042-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2043-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2044-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2045-05-15",
+          "price": 100.0
+        },
+        {
+          "date": "2046-05-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "54811GU24",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2026-06-25",
+      "accrualStart": "2026-06-25",
+      "maturityDate": "2031-05-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2026-11-15",
+      "penultimateCouponDate": "2030-11-15",
+      "callSchedule": []
+    },
+    {
+      "positionId": "613603K73",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2022-02-02",
+      "accrualStart": "2022-02-02",
+      "maturityDate": "2057-05-01",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2022-11-01",
+      "penultimateCouponDate": "2056-11-01",
+      "callSchedule": [
+        {
+          "date": "2032-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2033-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2034-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2048-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2049-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2050-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2051-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2052-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2053-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2054-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2055-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2056-05-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "613603G94",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2022-02-02",
+      "accrualStart": "2022-02-02",
+      "maturityDate": "2057-05-01",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2022-11-01",
+      "penultimateCouponDate": "2056-11-01",
+      "callSchedule": [
+        {
+          "date": "2032-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2033-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2034-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2048-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2049-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2050-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2051-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2052-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2053-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2054-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2055-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2056-05-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "613603L64",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2022-02-02",
+      "accrualStart": "2022-02-02",
+      "maturityDate": "2056-05-01",
+      "couponRate": 0.04,
+      "faceAmount": 100,
+      "firstCouponDate": "2022-11-01",
+      "penultimateCouponDate": "2055-11-01",
+      "callSchedule": [
+        {
+          "date": "2032-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2033-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2034-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2048-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2049-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2050-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2051-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2052-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2053-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2054-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2055-05-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "052477YB6",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2024-06-18",
+      "accrualStart": "2024-06-18",
+      "maturityDate": "2030-11-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2024-11-15",
+      "penultimateCouponDate": "2030-05-15",
+      "callSchedule": []
+    },
+    {
+      "positionId": "052477DY9",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2020-11-10",
+      "accrualStart": "2020-11-10",
+      "maturityDate": "2030-11-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2021-05-15",
+      "penultimateCouponDate": "2030-05-15",
+      "callSchedule": []
+    },
+    {
+      "positionId": "052477EA0",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2020-11-10",
+      "accrualStart": "2020-11-10",
+      "maturityDate": "2032-11-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2021-05-15",
+      "penultimateCouponDate": "2032-05-15",
+      "callSchedule": [
+        {
+          "date": "2030-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2031-11-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "052477EH5",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2020-11-10",
+      "accrualStart": "2020-11-10",
+      "maturityDate": "2039-11-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2021-05-15",
+      "penultimateCouponDate": "2039-05-15",
+      "callSchedule": [
+        {
+          "date": "2030-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2031-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2032-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2033-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2034-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2035-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2036-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2037-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2038-11-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "052477MN3",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2021-11-18",
+      "accrualStart": "2021-11-18",
+      "maturityDate": "2033-11-15",
+      "couponRate": 0.05,
+      "faceAmount": 100,
+      "firstCouponDate": "2022-05-15",
+      "penultimateCouponDate": "2033-05-15",
+      "callSchedule": [
+        {
+          "date": "2031-11-15",
+          "price": 100.0
+        },
+        {
+          "date": "2032-11-15",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "64972KJH9",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2025-03-21",
+      "accrualStart": "2025-03-21",
+      "maturityDate": "2055-11-01",
+      "couponRate": 0.048,
+      "faceAmount": 100,
+      "firstCouponDate": "2025-11-01",
+      "penultimateCouponDate": "2055-05-01",
+      "callSchedule": [
+        {
+          "date": "2033-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2034-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2048-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2049-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2050-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2051-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2052-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2053-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2054-05-01",
+          "price": 100.0
+        },
+        {
+          "date": "2055-05-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "64966WNP8",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2026-09-29",
+      "accrualStart": "2026-09-29",
+      "maturityDate": "2061-08-01",
+      "couponRate": 0.055,
+      "faceAmount": 100,
+      "firstCouponDate": "2027-02-01",
+      "penultimateCouponDate": "2061-02-01",
+      "callSchedule": [
+        {
+          "date": "2034-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2048-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2049-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2050-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2051-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2052-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2053-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2054-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2055-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2056-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2057-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2058-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2059-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2060-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2061-02-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "64966WNQ6",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2026-09-29",
+      "accrualStart": "2026-09-29",
+      "maturityDate": "2066-08-01",
+      "couponRate": 0.0555,
+      "faceAmount": 100,
+      "firstCouponDate": "2027-02-01",
+      "penultimateCouponDate": "2066-02-01",
+      "callSchedule": [
+        {
+          "date": "2034-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2048-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2049-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2050-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2051-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2052-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2053-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2054-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2055-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2056-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2057-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2058-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2059-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2060-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2061-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2062-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2063-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2064-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2065-02-01",
+          "price": 100.0
+        },
+        {
+          "date": "2066-02-01",
+          "price": 100.0
+        }
+      ]
+    },
+    {
+      "positionId": "988514DE2",
+      "instrumentType": "usMunicipal",
+      "issueDate": "2024-10-08",
+      "accrualStart": "2024-10-08",
+      "maturityDate": "2054-08-01",
+      "couponRate": 0.0525,
+      "faceAmount": 100,
+      "firstCouponDate": "2025-02-01",
+      "penultimateCouponDate": "2054-02-01",
+      "callSchedule": [
+        {
+          "date": "2034-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2035-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2036-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2037-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2038-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2039-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2040-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2041-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2042-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2043-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2044-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2045-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2046-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2047-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2048-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2049-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2050-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2051-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2052-08-01",
+          "price": 100.0
+        },
+        {
+          "date": "2053-08-01",
+          "price": 100.0
+        }
+      ]
+    }
+  ],
+  "runConfig": {
+    "settlementDate": "2026-12-07"
+  }
+}
