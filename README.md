@@ -123,3 +123,41 @@ that applies to your own quotes.
 
 The [Windows validation guide](validation/README.md) shows how to pull Bloomberg
 bond terms, quotes, and analytics from a CUSIP list into CSV and JSON.
+
+## Treasury curve bootstrap
+
+Run the curve example from VS Code PowerShell. The checked-in quotes are
+synthetic and use the same columns as the Bloomberg validation CSV.
+
+```powershell
+.\.venv\Scripts\python.exe .\examples\treasury_curve.py `
+  --quotes .\examples\data\treasury_curve_quotes.csv --quote-field PX_BID `
+  --base-date 2025-12-05 --settlement 2025-12-08
+```
+
+For Bloomberg data, pass the validation script's `bloomberg.csv` as
+`--quotes`. Choose a decimal clean price column and set the as-of and settlement
+dates for that snapshot. Use one nominal Treasury per distinct pillar. Bills
+use `CPN=0`. The loader uses `CUSIP`, `ISSUE_DT`, `MATURITY`, and `CPN` (in
+percent), plus optional `INT_ACC_DT` and `FIRST_CPN_DT`.
+
+The first pass fits constant instantaneous forwards. Use `--segment-type`
+to select `linear`, `quadratic`, or `cubic` for the second pass. Optional CSV
+columns `SegmentType`, `Use`, and `Linear_Slope` control individual instruments.
+Quadratic and cubic joins use `--connect-method segmentRatio` by default or
+`midPoint` for equal weighting. At the ends, the bootstrap uses flat
+extrapolation of the adjacent first-pass rates. Beyond the last pillar,
+the calibrated main curve extends at its terminal forward rate.
+
+Open `curve-output\curve.csv` for discount factors, continuous zero rates, and
+instantaneous forward rates, and `curve-output\repricing.csv` for market and
+model clean prices. Curve time uses ACT/365 Fixed. Pillars use the latest
+remaining payment or accrual end date. Calibration discounts the actual
+payment dates and measures each price at its settlement date.
+
+From Python, import `bootstrap_treasury_curve` from
+`jbond.market_data.curve.construction`. Its result includes the initial and
+final curves and per-instrument repricing. Use `ForwardJump` from
+`jbond.market_data.curve` for additive turn and event shifts. Calibration
+includes the fixed jumps. When segment types are mixed, the second pass
+retains constant segments and reports any resulting clean-price residual.
