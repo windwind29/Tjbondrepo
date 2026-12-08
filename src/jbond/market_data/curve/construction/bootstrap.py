@@ -8,6 +8,7 @@ import QuantLib as ql
 
 from ....cash_flow_generation.cash_flow_generator import CashFlowType
 from ....instrument.bond.fixed_rate import FixedRateBond
+from ....instrument.bond.treasury_bill import TreasuryBill
 from ..forward import ForwardCurve, ForwardJump, ForwardSegment, year_fraction
 
 
@@ -18,7 +19,7 @@ ConnectMethod = Literal["segmentRatio", "midPoint"]
 @dataclass(frozen=True)
 class TreasuryQuote:
     identifier: str
-    bond: FixedRateBond
+    bond: FixedRateBond | TreasuryBill
     settlement: date
     clean_price: float
     segment_type: SegmentType | None = None

@@ -5,6 +5,7 @@ import csv
 from datetime import date
 from pathlib import Path
 
+from jbond import TreasuryBill
 from jbond.market_data.curve.construction import bootstrap_treasury_curve
 from jbond.market_data.curve.construction.bloomberg import read_bloomberg_quotes
 
@@ -13,6 +14,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quotes", type=Path, required=True)
     parser.add_argument("--quote-field", required=True, help="Bloomberg clean price column, e.g. PX_BID")
+    parser.add_argument("--bill-discount-field", help="Optional bill bank discount rate column in percent")
     parser.add_argument("--base-date", type=date.fromisoformat, required=True)
     parser.add_argument("--settlement", type=date.fromisoformat, required=True)
     parser.add_argument("--segment-type", choices=("constant", "linear", "quadratic", "cubic"), default="constant")
@@ -21,7 +23,9 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        quotes = read_bloomberg_quotes(args.quotes, args.settlement, args.quote_field)
+        quotes = read_bloomberg_quotes(
+            args.quotes, args.settlement, args.quote_field, bill_discount_field=args.bill_discount_field,
+        )
         result = bootstrap_treasury_curve(
             args.base_date, quotes, segment_type=args.segment_type, connect_method=args.connect_method,
         )
@@ -37,11 +41,22 @@ def main() -> None:
             writer = csv.writer(file)
             writer.writerow([
                 "CUSIP", "Settlement", "Pillar", "Quote field", "Market clean", "Model clean", "Price error",
+                "Market bill discount rate (%)", "Model bill discount rate (%)",
             ])
+            bonds = {quote.identifier: quote.bond for quote in quotes}
             for row in result.repricing:
+                bond = bonds[row.identifier]
+                source = args.quote_field
+                bill_rates = (None, None)
+                if isinstance(bond, TreasuryBill):
+                    source = args.bill_discount_field or source
+                    bill_rates = (
+                        100 * bond.discount_rate_from_price(row.market_clean_price, args.settlement),
+                        100 * bond.discount_rate_from_price(row.model_clean_price, args.settlement),
+                    )
                 writer.writerow([
-                    row.identifier, args.settlement, row.pillar, args.quote_field, row.market_clean_price,
-                    row.model_clean_price, row.error,
+                    row.identifier, args.settlement, row.pillar, source, row.market_clean_price,
+                    row.model_clean_price, row.error, *bill_rates,
                 ])
     except (OSError, ValueError, RuntimeError, ArithmeticError) as error:
         parser.exit(1, f"Could not build the Treasury curve: {error}\n")

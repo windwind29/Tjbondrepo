@@ -124,6 +124,22 @@ that applies to your own quotes.
 The [Windows validation guide](validation/README.md) shows how to pull Bloomberg
 bond terms, quotes, and analytics from a CUSIP list into CSV and JSON.
 
+## Treasury bill pricing
+
+`TreasuryBill` converts between an ACT/360 bank discount rate and a price per
+$100 face using actual days from settlement to contractual maturity. A bill
+has one principal payment and zero accrued interest.
+
+```python
+from datetime import date
+from jbond import TreasuryBill
+
+settlement = date(2026, 1, 8)
+bill = TreasuryBill(issue_date=settlement, maturity_date=date(2026, 4, 9))
+price = bill.price_from_discount_rate(0.045, settlement)  # 98.8625 per $100
+rate = bill.discount_rate_from_price(price, settlement)  # 0.045, or 4.50%
+```
+
 ## Treasury curve bootstrap
 
 Run the curve example from VS Code PowerShell. The checked-in quotes are
@@ -132,6 +148,7 @@ synthetic and use the same columns as the Bloomberg validation CSV.
 ```powershell
 .\.venv\Scripts\python.exe .\examples\treasury_curve.py `
   --quotes .\examples\data\treasury_curve_quotes.csv --quote-field PX_BID `
+  --bill-discount-field BILL_DISCOUNT `
   --base-date 2025-12-05 --settlement 2025-12-08
 ```
 
@@ -140,6 +157,9 @@ For Bloomberg data, pass the validation script's `bloomberg.csv` as
 dates for that snapshot. Use one nominal Treasury per distinct pillar. Bills
 use `CPN=0`. The loader uses `CUSIP`, `ISSUE_DT`, `MATURITY`, and `CPN` (in
 percent), plus optional `INT_ACC_DT` and `FIRST_CPN_DT`.
+Use `--bill-discount-field` when bills are quoted as bank discount rates in
+percent, such as `4.50`. The loader converts those quotes to prices before
+calibration. Coupon Treasuries continue to use the clean-price column.
 
 The first pass fits constant instantaneous forwards. Use `--segment-type`
 to select `linear`, `quadratic`, or `cubic` for the second pass. Optional CSV
@@ -151,7 +171,7 @@ the calibrated main curve extends at its terminal forward rate.
 
 Open `curve-output\curve.csv` for discount factors, continuous zero rates, and
 instantaneous forward rates, and `curve-output\repricing.csv` for market and
-model clean prices. Curve time uses ACT/365 Fixed. Pillars use the latest
+model clean prices and bill discount rates. Curve time uses ACT/365 Fixed. Pillars use the latest
 remaining payment or accrual end date. Calibration discounts the actual
 payment dates and measures each price at its settlement date.
 

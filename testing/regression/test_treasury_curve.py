@@ -4,7 +4,7 @@ from math import exp
 from pathlib import Path
 import unittest
 
-from jbond import build_us_treasury
+from jbond import TreasuryBill, build_us_treasury
 from jbond.market_data.curve import ForwardCurve, ForwardJump, ForwardSegment
 from jbond.market_data.curve.construction import TreasuryQuote, bootstrap_treasury_curve
 from jbond.market_data.curve.construction.bloomberg import read_bloomberg_quotes
@@ -13,8 +13,21 @@ from jbond.market_data.curve.construction.bloomberg import read_bloomberg_quotes
 class TreasuryCurveTests(unittest.TestCase):
     def setUp(self) -> None:
         self.base = date(2025, 12, 5)
-        fixture = Path(__file__).resolve().parents[2] / "examples" / "data" / "treasury_curve_quotes.csv"
-        self.quotes = read_bloomberg_quotes(fixture, date(2025, 12, 8), "PX_BID")
+        self.fixture = Path(__file__).resolve().parents[2] / "examples" / "data" / "treasury_curve_quotes.csv"
+        self.settlement = date(2025, 12, 8)
+        self.quotes = read_bloomberg_quotes(self.fixture, self.settlement, "PX_BID")
+
+    def test_bill_discount_rate_and_coupon_clean_prices_can_share_a_run(self) -> None:
+        mixed = read_bloomberg_quotes(
+            self.fixture, self.settlement, "PX_BID", bill_discount_field="BILL_DISCOUNT",
+        )
+        self.assertIsInstance(mixed[0].bond, TreasuryBill)
+        self.assertAlmostEqual(mixed[0].clean_price, self.quotes[0].clean_price, places=10)
+        self.assertEqual([quote.clean_price for quote in mixed[1:]], [quote.clean_price for quote in self.quotes[1:]])
+        result = bootstrap_treasury_curve(self.base, mixed)
+        self.assertLess(max(abs(row.error) for row in result.repricing), 1e-8)
+        model_bill_rate = mixed[0].bond.discount_rate_from_price(result.repricing[0].model_clean_price, self.settlement)
+        self.assertAlmostEqual(model_bill_rate, 0.03750015353911579)
 
     def test_all_segment_types_reprice_the_same_quotes(self) -> None:
         for kind, degree in (("constant", 0), ("linear", 1), ("quadratic", 2), ("cubic", 3)):
