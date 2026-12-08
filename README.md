@@ -122,7 +122,8 @@ that applies to your own quotes.
 ## Bloomberg validation
 
 The [Windows validation guide](validation/README.md) shows how to pull Bloomberg
-bond terms, quotes, and analytics from a CUSIP list into CSV and JSON.
+bond terms, quotes, and analytics from an [Excel CUSIP list](validation/treasury_cusips.xlsx)
+into CSV and JSON.
 
 ## Treasury bill pricing
 
