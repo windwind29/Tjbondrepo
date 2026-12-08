@@ -6,6 +6,9 @@ municipal portfolio view.
 
 ## Treasury dashboard
 
+The [dashboard folder](dashboard/) contains the web server, frontend, and sample
+portfolio. It uses the analytics and pricing contracts in [the Jbond library](src/jbond/).
+
 ### Windows setup in VS Code
 
 1. Install Python 3.10 or newer. Python 3.12 works with this project.
@@ -16,7 +19,7 @@ municipal portfolio view.
    ```powershell
    py -3 -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -e .
-   .\.venv\Scripts\python.exe -m jbond.dashboard
+   .\.venv\Scripts\python.exe -m dashboard
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000). The preloaded Treasury
@@ -24,7 +27,8 @@ municipal portfolio view.
    the dashboard.
 
 The install command includes QuantLib. If `py` is unavailable, use
-`python -m venv .venv` with Python 3.10 or newer.
+`python -m venv .venv` with Python 3.10 or newer. The original
+`python -m jbond.dashboard` command also works.
 
 Open **Portfolio** for the 20-bond example, or select a CUSIP in
 **Bond Analytics**. Selecting a bond loads its book terms and quote and runs
