@@ -34,11 +34,11 @@ For a customized muni with calls, enter one `YYYY-MM-DD, price` pair per line.
 
 ## Run the Treasury example
 
-The [Treasury example](examples/treasury.py) shows how to call the Python API for
+The [Treasury example](validation/examples/treasury.py) shows how to call the Python API for
 cash flows, clean and dirty price, and yield.
 
 ```powershell
-.\.venv\Scripts\python.exe .\examples\treasury.py
+.\.venv\Scripts\python.exe .\validation\examples\treasury.py
 .\.venv\Scripts\python.exe -m unittest discover -s testing -v
 ```
 
@@ -50,13 +50,13 @@ cash flows, clean and dirty price, and yield.
   and click **Load form run**. Click **Download** next to **Input JSON** and
   **Graph JSON**, then save `input.json` and `graph.json` in a `contract-output`
   folder next to `pyproject.toml`.
-- **From Python**: Run the [JSON generator](examples/json_contracts.py) in the
+- **From Python**: Run the [JSON generator](validation/examples/json_contracts.py) in the
   VS Code PowerShell terminal. It creates `contract-output` and writes
   `input.json`, `graph.json`, and `output.json` there. Rerunning it replaces
   those three files.
 
   ```powershell
-  .\.venv\Scripts\python.exe .\examples\json_contracts.py
+  .\.venv\Scripts\python.exe .\validation\examples\json_contracts.py
   ```
 
 ### Run the Treasury example with those files
@@ -64,7 +64,7 @@ cash flows, clean and dirty price, and yield.
 From the folder containing `pyproject.toml`, run:
 
 ```powershell
-.\.venv\Scripts\python.exe .\examples\treasury.py `
+.\.venv\Scripts\python.exe .\validation\examples\treasury.py `
   --input .\contract-output\input.json `
   --graph .\contract-output\graph.json `
   --output .\contract-output\replayed-output.json
@@ -89,13 +89,13 @@ penultimate date anchors backward generation.
 
 ## Municipal bond batch example
 
-The [sample Excel workbook](examples/data/muni_book/muni_bond_book.xlsx)
+The [sample Excel workbook](validation/examples/data/muni_book/muni_bond_book.xlsx)
 contains 20 municipal bonds. From the repo folder in VS Code PowerShell, run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e ".[excel]"
-.\.venv\Scripts\python.exe .\examples\muni_book.py `
-  --book .\examples\data\muni_book\muni_bond_book.xlsx `
+.\.venv\Scripts\python.exe .\validation\examples\muni_book.py `
+  --book .\validation\examples\data\muni_book\muni_bond_book.xlsx `
   --settlement 2026-12-07
 ```
 
@@ -104,15 +104,15 @@ The batch writes the same three JSON files as a single-bond run, all in
 
 | File | Contents |
 | --- | --- |
-| [input.json](examples/data/muni_book/input.json) | All 20 bonds, their clean prices, call schedules, and a shared settlement date |
-| [graph.json](examples/data/muni_book/graph.json) | One `muni.price` calculation applied to every position |
-| [output.json](examples/data/muni_book/output.json) | All 20 results in one file, keyed by CUSIP |
+| [input.json](validation/examples/data/muni_book/input.json) | All 20 bonds, their clean prices, call schedules, and a shared settlement date |
+| [graph.json](validation/examples/data/muni_book/graph.json) | One `muni.price` calculation applied to every position |
+| [output.json](validation/examples/data/muni_book/output.json) | All 20 results in one file, keyed by CUSIP |
 
 Open `contract-output\muni\results.xlsx` for the Excel results. The **Summary**
 sheet has one row per CUSIP with prices, yields, workout, and settlement. The
 **Call Yields** sheet lists the yield for each remaining call date. The
-repository includes a [sample results workbook](examples/data/muni_book/results.xlsx)
-and a flat [summary CSV](examples/data/muni_book/summary.csv).
+repository includes a [sample results workbook](validation/examples/data/muni_book/results.xlsx)
+and a flat [summary CSV](validation/examples/data/muni_book/summary.csv).
 
 This example uses semiannual coupons and 30/360 Bond Basis. It uses the dated
 date as the issue date because the sheet has no separate issue date, and
@@ -142,12 +142,18 @@ rate = bill.discount_rate_from_price(price, settlement)  # 0.045, or 4.50%
 
 ## Treasury curve bootstrap
 
+The [December 8, 2026 validation workbook](validation/results/treasury_curve/treasury_curve.xlsx)
+contains the 14-instrument input, curve nodes, and per-bond repricing. The
+[curve chart](validation/results/treasury_curve/treasury_curve.png) uses
+December 15 when-issued settlement for the 3Y note and December 9 for the
+other instruments.
+
 Run the curve example from VS Code PowerShell. The checked-in quotes are
 synthetic and use the same columns as the Bloomberg validation CSV.
 
 ```powershell
-.\.venv\Scripts\python.exe .\examples\treasury_curve.py `
-  --quotes .\examples\data\treasury_curve_quotes.csv --quote-field PX_BID `
+.\.venv\Scripts\python.exe .\validation\examples\treasury_curve.py `
+  --quotes .\validation\examples\data\treasury_curve_quotes.csv --quote-field PX_BID `
   --bill-discount-field BILL_DISCOUNT `
   --base-date 2025-12-05 --settlement 2025-12-08
 ```

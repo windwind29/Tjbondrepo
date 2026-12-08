@@ -1,5 +1,15 @@
 # Bloomberg bond validation
 
+## Examples and saved results
+
+- [Examples](examples/) contains the runnable Treasury, JSON, municipal batch,
+  and curve scripts, along with their [sample data](examples/data/).
+- [Treasury curve results](results/treasury_curve/) contains the December 8,
+  2026 workbook and curve chart. The main run includes all 14 instruments and
+  uses December 15 when-issued settlement for the 3Y note.
+
+## Pull Bloomberg data
+
 Run this script on the Windows computer where Bloomberg Terminal is signed in.
 It connects to the Desktop API on `localhost:8194`. Install Bloomberg's Python
 SDK in the same environment you use for the script. [Bloomberg API Library](https://professional.bloomberg.com/support/api-library/)

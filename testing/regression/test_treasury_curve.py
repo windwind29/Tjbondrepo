@@ -13,7 +13,8 @@ from jbond.market_data.curve.construction.bloomberg import read_bloomberg_quotes
 class TreasuryCurveTests(unittest.TestCase):
     def setUp(self) -> None:
         self.base = date(2025, 12, 5)
-        self.fixture = Path(__file__).resolve().parents[2] / "examples" / "data" / "treasury_curve_quotes.csv"
+        data_dir = Path(__file__).resolve().parents[2] / "validation" / "examples" / "data"
+        self.fixture = data_dir / "treasury_curve_quotes.csv"
         self.settlement = date(2025, 12, 8)
         self.quotes = read_bloomberg_quotes(self.fixture, self.settlement, "PX_BID")
 

@@ -69,7 +69,7 @@ class TreasuryDashboardTests(unittest.TestCase):
         self.assertEqual(principal["amount"], 1_000_000)
 
     def test_portfolio_matches_the_published_book_and_workouts(self) -> None:
-        folder = Path(__file__).resolve().parents[2] / "examples" / "data" / "muni_book"
+        folder = Path(__file__).resolve().parents[2] / "validation" / "examples" / "data" / "muni_book"
         book = json.loads((folder / "input.json").read_text(encoding="utf-8"))
         recorded = json.loads((folder / "output.json").read_text(encoding="utf-8"))["results"]
         portfolio = portfolio_run()
