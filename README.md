@@ -133,11 +133,10 @@ date as the issue date because the sheet has no separate issue date, and
 reports prices and accrued interest per $100 face. Use the settlement date
 that applies to your own quotes.
 
-## Bloomberg validation
+## Validation examples
 
-The [Windows validation guide](validation/README.md) shows how to pull Bloomberg
-bond terms, quotes, and analytics from an [Excel CUSIP list](validation/treasury_cusips.xlsx)
-into CSV and JSON.
+The [validation guide](validation/README.md) lists the bundled examples and
+where each script writes its results.
 
 ## Treasury bill pricing
 
@@ -177,11 +176,14 @@ To set the arguments explicitly, run this from VS Code PowerShell.
   --base-date 2025-12-05 --settlement 2025-12-08
 ```
 
-For Bloomberg data, pass the validation script's `bloomberg.csv` as
-`--quotes`. Choose a decimal clean price column and set the as-of and settlement
-dates for that snapshot. Use one nominal Treasury per distinct pillar. Bills
-use `CPN=0`. The loader uses `CUSIP`, `ISSUE_DT`, `MATURITY`, and `CPN` (in
-percent), plus optional `INT_ACC_DT` and `FIRST_CPN_DT`.
+To use quotes from Excel, save the quote sheet as **CSV UTF-8** and pass it as
+`--quotes`. Use the [sample CSV](validation/examples/data/treasury_curve_quotes.csv)
+as a template. Include `CUSIP`, `ISSUE_DT`, `MATURITY`, `CPN`, and a decimal
+clean price column. Export dates as `YYYY-MM-DD` and enter coupons in
+percentage points, such as `4.625` for 4.625%. Use `CPN=0` for bills.
+`INT_ACC_DT` and `FIRST_CPN_DT` are optional. Set `--quote-field` to your
+clean price column and use the as-of and settlement dates for your quotes.
+Use one nominal Treasury per distinct pillar.
 Use `--bill-discount-field` when bills are quoted as bank discount rates in
 percent, such as `4.50`. The loader converts those quotes to prices before
 calibration. Coupon Treasuries continue to use the clean-price column.

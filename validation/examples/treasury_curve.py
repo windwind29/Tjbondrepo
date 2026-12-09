@@ -25,7 +25,7 @@ SAMPLE_ARGS = [
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quotes", type=Path, required=True)
-    parser.add_argument("--quote-field", required=True, help="Bloomberg clean price column, e.g. PX_BID")
+    parser.add_argument("--quote-field", required=True, help="CSV clean price column, e.g. PX_BID")
     parser.add_argument("--bill-discount-field", help="Optional bill bank discount rate column in percent")
     parser.add_argument("--base-date", type=date.fromisoformat, required=True)
     parser.add_argument("--settlement", type=date.fromisoformat, required=True)
