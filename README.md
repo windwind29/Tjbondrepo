@@ -153,8 +153,12 @@ contains the 14-instrument input, curve nodes, and per-bond repricing. The
 December 15 when-issued settlement for the 3Y note and December 9 for the
 other instruments.
 
-Run the curve example from VS Code PowerShell. The checked-in quotes are
-synthetic and use the same columns as the Bloomberg validation CSV.
+Open [treasury_curve.py](validation/examples/treasury_curve.py) in VS Code and
+click **Run Python File** with the Jbond virtual environment selected. With
+no arguments, the script uses `SAMPLE_ARGS` and writes `curve.csv` and
+`repricing.csv` to `curve-output/sample/`. The bundled quotes are synthetic.
+
+To set the arguments explicitly, run this from VS Code PowerShell.
 
 ```powershell
 .\.venv\Scripts\python.exe .\validation\examples\treasury_curve.py `

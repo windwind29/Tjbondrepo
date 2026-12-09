@@ -1,13 +1,25 @@
-"""Bootstrap a Treasury curve from the Bloomberg validation CSV."""
+"""Bootstrap a Treasury curve from a CSV. Run without arguments for the bundled sample."""
 
 import argparse
 import csv
 from datetime import date
 from pathlib import Path
+import sys
 
 from jbond import TreasuryBill
 from jbond.market_data.curve.construction import bootstrap_treasury_curve
 from jbond.market_data.curve.construction.bloomberg import read_bloomberg_quotes
+
+
+EXAMPLE_DIR = Path(__file__).resolve().parent
+SAMPLE_ARGS = [
+    "--quotes", str(EXAMPLE_DIR / "data" / "treasury_curve_quotes.csv"),
+    "--quote-field", "PX_BID",
+    "--bill-discount-field", "BILL_DISCOUNT",
+    "--base-date", "2025-12-05",
+    "--settlement", "2025-12-08",
+    "--output-dir", str(EXAMPLE_DIR.parents[1] / "curve-output" / "sample"),
+]
 
 
 def main() -> None:
@@ -20,7 +32,10 @@ def main() -> None:
     parser.add_argument("--segment-type", choices=("constant", "linear", "quadratic", "cubic"), default="constant")
     parser.add_argument("--connect-method", choices=("segmentRatio", "midPoint"), default="segmentRatio")
     parser.add_argument("--output-dir", type=Path, default=Path("curve-output"))
-    args = parser.parse_args()
+    cli_args = sys.argv[1:]
+    args = parser.parse_args(cli_args or SAMPLE_ARGS)
+    if not cli_args:
+        print("Running the bundled Treasury curve sample.")
 
     try:
         quotes = read_bloomberg_quotes(
