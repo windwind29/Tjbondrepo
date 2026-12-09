@@ -7,9 +7,12 @@ from pathlib import Path
 from jbond import execute
 
 
+SAMPLE_OUTPUT_DIR = Path(__file__).resolve().parents[2] / "contract-output"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("contract-output"))
+    parser.add_argument("--output-dir", type=Path, default=SAMPLE_OUTPUT_DIR)
     output_dir = parser.parse_args().output_dir
 
     # Prices are per $100 face value. Coupon rates and yields are decimals.

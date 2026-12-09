@@ -6,9 +6,17 @@ from datetime import date, datetime
 import json
 from pathlib import Path
 import re
+import sys
 
 from jbond import execute
 
+
+EXAMPLE_DIR = Path(__file__).resolve().parent
+SAMPLE_ARGS = [
+    "--book", str(EXAMPLE_DIR / "data" / "muni_book" / "muni_bond_book.xlsx"),
+    "--settlement", "2026-12-07",
+    "--output-dir", str(EXAMPLE_DIR.parents[1] / "contract-output" / "muni" / "sample"),
+]
 
 REQUIRED_COLUMNS = (
     "CUSIP", "MATURITY", "COUPON", "PRICE", "First Coupon",
@@ -166,11 +174,16 @@ def write_results_workbook(path: Path, output: dict, settlement: date) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Run without arguments to price the bundled municipal book."
+    )
     parser.add_argument("--book", required=True, type=Path, help="Path to the source XLSX workbook")
     parser.add_argument("--settlement", required=True, type=date.fromisoformat)
     parser.add_argument("--output-dir", type=Path, default=Path("contract-output/muni"))
-    args = parser.parse_args()
+    cli_args = sys.argv[1:]
+    args = parser.parse_args(cli_args or SAMPLE_ARGS)
+    if not cli_args:
+        print("Running the bundled municipal book sample.")
     try:
         results_path = args.output_dir / "results.xlsx"
         if args.book.resolve() == results_path.resolve():

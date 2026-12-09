@@ -39,7 +39,8 @@ For a customized muni with calls, enter one `YYYY-MM-DD, price` pair per line.
 ## Run the Treasury example
 
 The [Treasury example](validation/examples/treasury.py) shows how to call the Python API for
-cash flows, clean and dirty price, and yield.
+cash flows, clean and dirty price, and yield. Select the Jbond `.venv`
+interpreter and click **Run Python File** in VS Code, or use PowerShell.
 
 ```powershell
 .\.venv\Scripts\python.exe .\validation\examples\treasury.py
@@ -54,8 +55,8 @@ cash flows, clean and dirty price, and yield.
   and click **Load form run**. Click **Download** next to **Input JSON** and
   **Graph JSON**, then save `input.json` and `graph.json` in a `contract-output`
   folder next to `pyproject.toml`.
-- **From Python**: Run the [JSON generator](validation/examples/json_contracts.py) in the
-  VS Code PowerShell terminal. It creates `contract-output` and writes
+- **From Python**: Open the [JSON generator](validation/examples/json_contracts.py) in
+  VS Code and click **Run Python File**. It creates `contract-output` in the repo and writes
   `input.json`, `graph.json`, and `output.json` there. Rerunning it replaces
   those three files.
 
@@ -94,17 +95,26 @@ penultimate date anchors backward generation.
 ## Municipal bond batch example
 
 The [sample Excel workbook](validation/examples/data/muni_book/muni_bond_book.xlsx)
-contains 20 municipal bonds. From the repo folder in VS Code PowerShell, run:
+contains 20 municipal bonds. Install the Excel extra from the repo folder
+in VS Code PowerShell.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e ".[excel]"
+```
+
+Open [muni_book.py](validation/examples/muni_book.py) and click **Run Python File**
+to price the bundled workbook and save results to `contract-output/muni/sample/`.
+Use arguments to select a workbook and settlement date explicitly.
+
+```powershell
 .\.venv\Scripts\python.exe .\validation\examples\muni_book.py `
   --book .\validation\examples\data\muni_book\muni_bond_book.xlsx `
   --settlement 2026-12-07
 ```
 
-The batch writes the same three JSON files as a single-bond run, all in
-`contract-output\muni`. The repository includes a completed sample run.
+The batch writes the same three JSON files as a single-bond run. With explicit
+arguments, the default output folder is `contract-output\muni`. The repository
+includes a completed sample run.
 
 | File | Contents |
 | --- | --- |
@@ -112,7 +122,7 @@ The batch writes the same three JSON files as a single-bond run, all in
 | [graph.json](validation/examples/data/muni_book/graph.json) | One `muni.price` calculation applied to every position |
 | [output.json](validation/examples/data/muni_book/output.json) | All 20 results in one file, keyed by CUSIP |
 
-Open `contract-output\muni\results.xlsx` for the Excel results. The **Summary**
+Open `results.xlsx` in your output folder for the Excel results. The **Summary**
 sheet has one row per CUSIP with prices, yields, workout, and settlement. The
 **Call Yields** sheet lists the yield for each remaining call date. The
 repository includes a [sample results workbook](validation/examples/data/muni_book/results.xlsx)
