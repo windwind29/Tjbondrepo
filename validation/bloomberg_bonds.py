@@ -9,9 +9,16 @@ import json
 from math import isfinite
 from pathlib import Path
 import re
+import sys
 from time import monotonic
 from zipfile import BadZipFile
 
+
+VALIDATION_DIR = Path(__file__).resolve().parent
+SAMPLE_ARGS = [
+    "--cusips", str(VALIDATION_DIR / "treasury_cusips.xlsx"),
+    "--output-dir", str(VALIDATION_DIR / "output" / "treasury-sample"),
+]
 
 SNAPSHOT_FIELDS = (
     "ID_CUSIP", "NAME", "CRNCY", "ISSUE_DT", "INT_ACC_DT", "FIRST_CPN_DT",
@@ -290,7 +297,9 @@ def parse_fields(value: str) -> tuple[str, ...]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Run without arguments to pull the bundled Treasury list."
+    )
     parser.add_argument("--cusips", required=True, type=Path, help="Excel (.xlsx), CSV, or text file of CUSIPs")
     parser.add_argument("--sheet", help="Excel worksheet name (default: first worksheet)")
     parser.add_argument("--yellow-key", choices=tuple(YELLOW_KEYS.values()))
@@ -303,11 +312,15 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8194)
     parser.add_argument("--timeout", type=float, default=30)
     parser.add_argument("--output-dir", type=Path, default=Path("validation/output"))
-    args = parser.parse_args()
+    cli_args = sys.argv[1:]
+    args = parser.parse_args(cli_args or SAMPLE_ARGS)
     if not isfinite(args.timeout) or args.timeout < 0.001:
         parser.error("--timeout must be at least 0.001 seconds")
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
+
+    if not cli_args:
+        print(f"Requesting live Bloomberg data for {args.cusips.name}.", flush=True)
 
     try:
         requests = read_requests(args.cusips, args.yellow_key, args.sheet)

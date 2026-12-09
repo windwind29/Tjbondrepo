@@ -20,7 +20,16 @@ if you skipped the Jbond setup. [Bloomberg API Library](https://professional.blo
 if (-not (Test-Path .\.venv\Scripts\python.exe)) { py -3 -m venv .venv }
 .\.venv\Scripts\python.exe -m pip install "openpyxl>=3.1,<4"
 .\.venv\Scripts\python.exe -m pip install --index-url=https://blpapi.bloomberg.com/repository/releases/python/simple/ blpapi
-.\.venv\Scripts\python.exe .\validation\bloomberg_bonds.py --cusips .\validation\treasury_cusips.xlsx
+```
+
+In VS Code, select the `.venv` Python interpreter, open
+[bloomberg_bonds.py](bloomberg_bonds.py), and click **Run Python File**.
+With no arguments, the script reads `treasury_cusips.xlsx` next to it and
+saves the exports to `validation/output/treasury-sample/`. To use your own
+workbook, pass its name in PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe .\validation\bloomberg_bonds.py --cusips .\my-cusips.xlsx
 ```
 
 The [example workbook](treasury_cusips.xlsx) lists the 14 securities used in the

@@ -13,6 +13,24 @@ from validation.bloomberg_bonds import main, read_requests, reference_data, writ
 
 class BloombergValidationTests(unittest.TestCase):
     @unittest.skipUnless(find_spec("openpyxl"), "openpyxl is required for .xlsx input")
+    def test_cli_without_arguments_uses_bundled_treasury_workbook(self) -> None:
+        sdk = Mock()
+        row = {"snapshot": {"security_error": None, "field_errors": {}}, "calculation": None}
+        with (
+            patch.dict("sys.modules", {"blpapi": sdk}),
+            patch("sys.argv", ["bloomberg_bonds.py"]),
+            patch("builtins.print"),
+            patch("validation.bloomberg_bonds.collect", return_value=[row]) as collect,
+            patch("validation.bloomberg_bonds.write_outputs") as write_outputs,
+        ):
+            main()
+        requests = collect.call_args.args[1]
+        self.assertEqual(len(requests), 14)
+        self.assertEqual(requests[0].security, "912797WN3 Govt")
+        output_dir = write_outputs.call_args.args[0]
+        self.assertEqual(output_dir.parts[-3:], ("validation", "output", "treasury-sample"))
+
+    @unittest.skipUnless(find_spec("openpyxl"), "openpyxl is required for .xlsx input")
     def test_excel_reads_named_sheet_and_keeps_text_ids_and_overrides(self) -> None:
         from openpyxl import Workbook
 
